@@ -1,0 +1,511 @@
+# MealManage – Admin Support Scenarios (Knowledge Base)
+
+## Case 01: Field Trip – Cancel Menu for a Specific Class
+
+**Scenario**
+A specific class (for example, Grade 8) is going on a field trip and lunch should not be served that day.
+
+**Admin Inquiry**
+"How do I cancel lunch for Grade 8 because they are going on a field trip and notify parents?"
+
+**Support Explanation**
+Menus can be excluded at the grade level, and admins can add notes that are visible to parents.
+
+**Steps**
+
+1. Go to **Admin Dashboard → Menus**
+2. Select the **Lunch menu**
+3. Choose the specific **date**
+4. Exclude **Grade 8**
+5. Add a note such as "Grade 8 on field trip – lunch not provided"
+6. Save and publish the menu
+7. Parents will see the note in the Parent Portal
+
+---
+
+## Case 02: Parents Still Want to Order After Field Trip Note
+
+**Scenario**
+Parents see the field trip note but still want to order meals.
+
+**Admin Inquiry**
+"Parents still want to order lunch even after we added a field trip note."
+
+**Support Explanation**
+Notes are informational only unless the menu is fully disabled.
+
+**Steps**
+
+1. Confirm the note is informational
+2. Menu items remain available unless explicitly disabled
+3. Parents can still place orders manually
+4. No additional admin action is required
+
+---
+
+## Case 03: Menu Not Visible to Parents
+
+**Scenario**
+Menu is created but parents cannot see it.
+
+**Admin Inquiry**
+"Menu is published but parents can't see it."
+
+**Steps**
+
+1. Confirm the menu is **published**
+2. Verify **grades are assigned**
+3. Check that **View Menu** permission is enabled
+4. Confirm menu dates are correct
+5. Save and republish
+
+---
+
+## Case 04: Pre-Order Lunch Disabled
+
+**Scenario**
+Parents cannot pre-order meals.
+
+**Admin Inquiry**
+"Why is pre-order lunch not available?"
+
+**Steps**
+
+1. Check **Pre Order Lunch** permission
+2. If disabled, explain it is controlled by school configuration
+3. Contact district admin or MealManage support to enable
+
+---
+
+## Case 05: Payment Made After Due Date
+
+**Scenario**
+Parents paid after the due date.
+
+**Admin Inquiry**
+"What happens if parents pay late?"
+
+**Steps**
+
+1. Explain the due date policy
+2. Late payments still post to the wallet
+3. Orders depend on balance rules
+4. Admin may apply a manual adjustment if needed
+
+---
+
+## Case 06: Wrong Payment Amount by Parent
+
+**Scenario**
+Parent paid an incorrect amount.
+
+**Admin Inquiry**
+"A parent paid the wrong amount. How do I fix it?"
+
+**Steps**
+
+1. Go to **Payments → Transactions**
+2. Verify the payment
+3. Apply **Adjustment Credit or Debit**
+4. Add a clear correction note
+
+---
+
+## Case 07: Unexpected Balance Change
+
+**Scenario**
+Student balance changed unexpectedly.
+
+**Admin Inquiry**
+"Why did this student's balance change?"
+
+**Steps**
+
+1. Open **Transaction History**
+2. Look for **AdjustmentCR or AdjustmentDR**
+3. Review the transaction note
+4. Explain the source of change
+
+---
+
+## Case 08: POS Blocking Transaction Due to Low Balance
+
+**Scenario**
+POS blocks checkout.
+
+**Admin Inquiry**
+"Why is POS blocking this student?"
+
+**Steps**
+
+1. Check the student's balance
+2. If low balance is not allowed, POS blocks the transaction
+3. Options:
+
+   * Accept cash
+   * Add manual payment
+   * Enable low-balance allowance (if permitted)
+
+---
+
+## Case 09: Negative Balance but Student Has Cash
+
+**Scenario**
+Student balance is –$10 but has cash.
+
+**Admin Inquiry**
+"Can the student still eat if they have cash?"
+
+**Steps**
+
+1. Yes, cash can be accepted at POS
+2. Cash does not need to be stored as wallet credit
+3. Transaction completes normally
+
+---
+
+## Case 10: POS Check-In Methods
+
+**Scenario**
+Admin is unsure how students check in.
+
+**Admin Inquiry**
+"How do students check in at POS?"
+
+**Steps**
+
+1. PIN number
+2. Barcode scan
+3. Grade/Classroom selection
+4. Allergies display automatically if enabled
+
+---
+
+## Case 11: Allergies Not Showing at POS
+
+**Scenario**
+Allergy information is missing.
+
+**Admin Inquiry**
+"Allergy info is not visible at POS."
+
+**Steps**
+
+1. Open **Student Profile**
+2. Verify allergy information is saved
+3. Ensure **Manage Kids Allergies** is enabled
+4. Refresh POS
+
+---
+
+## Case 12: Eligibility Prevents Ordering
+
+**Scenario**
+Student cannot order certain items.
+
+**Admin Inquiry**
+"Why can't this student order à la carte?"
+
+**Steps**
+
+1. Check student eligibility (Free/Reduced)
+2. Some schools restrict à la carte purchases
+3. Explain eligibility-based restrictions
+
+---
+
+## Case 13: Student Missing in POS
+
+**Scenario**
+Student does not appear at checkout.
+
+**Admin Inquiry**
+"Student is not showing in POS."
+
+**Steps**
+
+1. Confirm student is active
+2. Verify correct school assignment
+3. Sync POS
+4. Check student ID format
+
+---
+
+## Case 14: Invite Parent to Portal
+
+**Scenario**
+Admin needs to invite parents.
+
+**Admin Inquiry**
+"How do I invite parents?"
+
+**Steps**
+
+1. Go to **Manage Students**
+2. Select the student
+3. Click **Invite Parent**
+4. Parent receives an email invite
+
+---
+
+## Case 15: Parent Did Not Receive Invite
+
+**Scenario**
+Invite email not received.
+
+**Admin Inquiry**
+"Parent didn't get the invite email."
+
+**Steps**
+
+1. Verify email address
+2. Ask parent to check spam folder
+3. Re-send invitation
+4. Confirm parent registration is enabled
+
+---
+
+## Case 16: Import Students Using Excel
+
+**Scenario**
+Bulk student import required.
+
+**Admin Inquiry**
+"How do I import students?"
+
+**Steps**
+
+1. Go to **Manage Students → Import**
+2. Upload the Excel template
+3. Review validation results
+4. Confirm import
+
+---
+
+## Case 17: SIS Integration Issue
+
+**Scenario**
+Student sync is not working.
+
+**Admin Inquiry**
+"SIS integration is not syncing."
+
+**Steps**
+
+1. Verify SIS integration is enabled
+2. Confirm integration type
+3. Contact IT or support for sync errors
+
+---
+
+## Case 18: Cancel a Pre-Order
+
+**Scenario**
+Order needs cancellation.
+
+**Admin Inquiry**
+"How do I cancel an order?"
+
+**Steps**
+
+1. Go to **Orders**
+2. Select the student
+3. Choose the order
+4. Cancel before cutoff time
+5. Refund posts to wallet
+
+---
+
+## Case 19: Pre-Order Cutoff Time Confusion
+
+**Scenario**
+Admin unsure when ordering closes.
+
+**Admin Inquiry**
+"When does pre-order close?"
+
+**Steps**
+
+1. Identify cutoff type (Monthly / Weekly / Same-day)
+2. Review cutoff time in Menu Settings
+3. Enable reminders if needed
+
+---
+
+## Case 20: Reports Not Visible
+
+**Scenario**
+Admin cannot access reports.
+
+**Admin Inquiry**
+"I can't see some reports."
+
+**Steps**
+
+1. Check report permissions
+2. Extended reports may be disabled
+3. CEP status affects report visibility
+
+---
+
+## Case 21: Understanding FNS Audit Reports
+
+**Scenario**
+Admin unsure about audit reports.
+
+**Admin Inquiry**
+"What is the FNS Audit Report?"
+
+**Steps**
+
+1. Used for federal reimbursement
+2. Shows daily edit checks
+3. Available only if enabled
+
+---
+
+## Case 22: Before-Care Payment Works but Management Missing
+
+**Scenario**
+Payment works but management does not.
+
+**Admin Inquiry**
+"I can take payment but can't manage before-care."
+
+**Steps**
+
+1. Payment enabled does not mean management enabled
+2. Enable **Before and After Care Management**
+3. Contact support if disabled
+
+---
+
+## Case 23: Event Payments Not Working
+
+**Scenario**
+Parents cannot pay for events.
+
+**Admin Inquiry**
+"Parents can't pay for school events."
+
+**Steps**
+
+1. Check **Activities/Events Management**
+2. Verify event payment permissions
+3. Enable online payments if required
+
+---
+
+## Case 24: Menu Updated but Parents See Old Version
+
+**Scenario**
+Menu edits not reflected.
+
+**Admin Inquiry**
+"Parents still see old menu."
+
+**Steps**
+
+1. Save menu changes
+2. Re-publish menu
+3. Ask parents to refresh
+
+---
+
+## Case 25: Milk Card Support Confusion
+
+**Scenario**
+Admin unsure about milk purchases.
+
+**Admin Inquiry**
+"What is Milk Card Support?"
+
+**Steps**
+
+1. Milk-only purchase option
+2. Enabled only for certain schools
+3. If disabled, milk is included with meals
+
+---
+
+## Case 26: Nutrition Analysis Not Available
+
+**Scenario**
+Nutrition analysis missing.
+
+**Admin Inquiry**
+"Why can't I see nutrition analysis?"
+
+**Steps**
+
+1. Feature is optional
+2. Requires CNDB module
+3. Explain KTER vs NSLP dashboards
+
+---
+
+## Case 27: Inventory Record Missing
+
+**Scenario**
+Inventory module unavailable.
+
+**Admin Inquiry**
+"I don't see inventory records."
+
+**Steps**
+
+1. Check inventory permission
+2. Module available only for some schools
+3. Explain inventory workflow
+
+---
+
+## Case 28: Production Records Not Visible
+
+**Scenario**
+Admin cannot see production records.
+
+**Admin Inquiry**
+"Why don't I see production records?"
+
+**Steps**
+
+1. Available only for NSLP schools
+2. Requires published menu
+3. Explain planned vs served records
+
+---
+
+## Case 29: Parents Repeatedly Overdraw Accounts
+
+**Scenario**
+Parents exceed balance often.
+
+**Admin Inquiry**
+"Parents keep overdrawing accounts."
+
+**Steps**
+
+1. Review low-balance rules
+2. Enable or disable low-balance allowance
+3. Set balance notifications
+4. Educate parents
+
+---
+
+## Case 30: Admin Booking Meals on Behalf of Students
+
+**Scenario**
+Admin needs to book food.
+
+**Admin Inquiry**
+"How do I book food as admin?"
+
+**Steps**
+
+1. Go to **Orders**
+2. Select student
+3. Choose menu items
+4. Check balance
+5. Submit order
+
