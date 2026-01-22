@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1.0" />
   <title>MealManage Admin Support Bot</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
+
 <body>
 
   <!-- User ID / Name Modal -->
@@ -44,270 +46,377 @@
   <div id="chatModal" class="chat-modal chat-hidden">
     <div class="chat-header">
       <div class="chat-header-left">
-        <div class="chat-avatar">
-          <img src="assets/admin.png" alt="Admin Bot" class="chat-avatar-img" />
-        </div>
+        <div class="chat-avatar-text">MA</div>
         <div class="chat-title">
-          <strong id="chatHeaderTitle">Support Bot</strong>
-          <span id="chatHeaderStatus">Online</span>
+          <strong id="chatHeaderTitle">MealManage Assistant</strong>
+          <span id="chatHeaderStatus">Always here to help</span>
         </div>
       </div>
 
       <div class="chat-header-actions">
-        <button id="clearBtn" class="btn">Clear</button>
-        <button id="closeBtn" class="btn" aria-label="Close chat">✕</button>
+        <button id="clearBtn" aria-label="Clear chat">🗑️</button>
+        <button id="closeBtn" aria-label="Close chat">✕</button>
+      </div>
+    </div>
+
+    <!-- New School ID Banner -->
+    <div class="school-id-banner">
+      <span>SCHOOL ID</span>
+      <select class="school-id-select">
+        <option>✓ Optional</option>
+      </select>
+    </div>
+
+    <!-- School Contact Card -->
+    <div id="schoolContactCard" class="contact-card hidden">
+      <div class="contact-row">
+        <div class="contact-info">
+          <div id="contactName" class="contact-name">Principal Name</div>
+          <div class="contact-detail">
+            <a id="contactEmail" href="#">email@example.com</a>
+          </div>
+          <div id="contactPhone" class="contact-detail">555-123-4567</div>
+        </div>
+      </div>
+      <div class="contact-actions">
+        <button id="draftEmailBtn" class="action-btn action-btn-primary">
+          <span>✉️</span> Draft Email
+        </button>
       </div>
     </div>
 
     <div id="messages" class="chat-messages"></div>
 
     <div class="chat-composer">
-      <input id="chatInput" class="chat-input" placeholder="Type a message..." />
-      <button id="sendBtn" class="send-btn" aria-label="Send">➤</button>
+      <div class="composer-tools">
+        <button id="draftReplyBtn" class="tool-btn" title="Draft Reply based on past solutions">
+          ✨
+        </button>
+      </div>
+      <input id="chatInput" class="chat-input" placeholder="Type your message..." />
+      <button id="sendBtn" class="send-btn" aria-label="Send">Send</button>
     </div>
   </div>
 
-<script>
-  // ---- Config
-  const API_BASE = "http://127.0.0.1:8001";
+  <script>
+    // ---- Config
+    const API_BASE = "http://127.0.0.1:8001";
 
-  // ---- DOM
-  const chatLauncher = document.getElementById("chatLauncher");
-  const chatModal = document.getElementById("chatModal");
-  const closeBtn = document.getElementById("closeBtn");
-  const clearBtn = document.getElementById("clearBtn");
-  const messagesEl = document.getElementById("messages");
-  const chatInput = document.getElementById("chatInput");
-  const sendBtn = document.getElementById("sendBtn");
+    // ---- DOM
+    const chatLauncher = document.getElementById("chatLauncher");
+    const chatModal = document.getElementById("chatModal");
+    const closeBtn = document.getElementById("closeBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const messagesEl = document.getElementById("messages");
+    const chatInput = document.getElementById("chatInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const schoolSelect = document.querySelector(".school-id-select");
 
-  const userModal = document.getElementById("userModal");
-  const userForm = document.getElementById("userForm");
-  const userIdInput = document.getElementById("userIdInput");
-  const nameBlock = document.getElementById("nameBlock");
-  const userNameInput = document.getElementById("userNameInput");
-  const userError = document.getElementById("userError");
-  const cancelUserBtn = document.getElementById("cancelUserBtn");
+    // Contact Card Elements
+    const schoolContactCard = document.getElementById("schoolContactCard");
+    const contactName = document.getElementById("contactName");
+    const contactEmail = document.getElementById("contactEmail");
+    const contactPhone = document.getElementById("contactPhone");
+    const draftEmailBtn = document.getElementById("draftEmailBtn");
+    const draftReplyBtn = document.getElementById("draftReplyBtn");
 
-  const chatHeaderTitle = document.getElementById("chatHeaderTitle");
+    let schoolsData = {}; // Map of id -> school object
 
-  // ---- Local Storage keys
-  const LS_USER = "mm_user"; // { user_id, name }
-  const LS_CHAT = "mm_chat"; // [{role,text,ts}]
+    const userModal = document.getElementById("userModal");
+    const userForm = document.getElementById("userForm");
+    const userIdInput = document.getElementById("userIdInput");
+    const nameBlock = document.getElementById("nameBlock");
+    const userNameInput = document.getElementById("userNameInput");
+    const userError = document.getElementById("userError");
+    const cancelUserBtn = document.getElementById("cancelUserBtn");
 
-  function nowLabel() {
-    return "now";
-  }
+    const chatHeaderTitle = document.getElementById("chatHeaderTitle");
 
-  function addMessage(role, text) {
-    const row = document.createElement("div");
-    row.className = `msg-row ${role}`;
+    // ---- Local Storage keys
+    const LS_USER = "mm_user"; // { user_id, name }
+    const LS_CHAT = "mm_chat"; // [{role,text,ts}]
 
-    const bubble = document.createElement("div");
-    bubble.className = `bubble ${role}`;
-    bubble.textContent = text;
+    function nowLabel() {
+      return "now";
+    }
 
-    row.appendChild(bubble);
-    messagesEl.appendChild(row);
-
-    const meta = document.createElement("div");
-    meta.className = "msg-meta";
-    meta.textContent = `${role === "user" ? "You" : "Bot"} • ${nowLabel()}`;
-    messagesEl.appendChild(meta);
-
-    messagesEl.scrollTop = messagesEl.scrollHeight;
-
-    saveChatToLocalStorage(role, text);
-  }
-
-  function saveChatToLocalStorage(role, text) {
-    const existing = JSON.parse(localStorage.getItem(LS_CHAT) || "[]");
-    existing.push({ role, text, ts: Date.now() });
-    localStorage.setItem(LS_CHAT, JSON.stringify(existing));
-  }
-
-  function loadChatFromLocalStorage() {
-    const items = JSON.parse(localStorage.getItem(LS_CHAT) || "[]");
-    if (!items.length) return;
-
-    items.forEach(m => {
+    function addMessage(role, text) {
       const row = document.createElement("div");
-      row.className = `msg-row ${m.role}`;
+      row.className = `msg-row ${role}`;
 
       const bubble = document.createElement("div");
-      bubble.className = `bubble ${m.role}`;
-      bubble.textContent = m.text;
+      bubble.className = `bubble ${role}`;
+      bubble.textContent = text;
 
       row.appendChild(bubble);
       messagesEl.appendChild(row);
 
       const meta = document.createElement("div");
       meta.className = "msg-meta";
-      meta.textContent = `${m.role === "user" ? "You" : "Bot"} • ${nowLabel()}`;
+      meta.textContent = `${role === "user" ? "You" : "Bot"} • ${nowLabel()}`;
       messagesEl.appendChild(meta);
-    });
 
-    messagesEl.scrollTop = messagesEl.scrollHeight;
-  }
+      messagesEl.scrollTop = messagesEl.scrollHeight;
 
-  function clearChat() {
-    localStorage.removeItem(LS_CHAT);
-    messagesEl.innerHTML = "";
-  }
+      saveChatToLocalStorage(role, text);
+    }
 
-  function getSavedUser() {
-    try {
-      return JSON.parse(localStorage.getItem(LS_USER) || "null");
-    } catch {
+    function saveChatToLocalStorage(role, text) {
+      const existing = JSON.parse(localStorage.getItem(LS_CHAT) || "[]");
+      existing.push({ role, text, ts: Date.now() });
+      localStorage.setItem(LS_CHAT, JSON.stringify(existing));
+    }
+
+    function loadChatFromLocalStorage() {
+      const items = JSON.parse(localStorage.getItem(LS_CHAT) || "[]");
+      if (!items.length) return;
+
+      items.forEach(m => {
+        const row = document.createElement("div");
+        row.className = `msg-row ${m.role}`;
+
+        const bubble = document.createElement("div");
+        bubble.className = `bubble ${m.role}`;
+        bubble.textContent = m.text;
+
+        row.appendChild(bubble);
+        messagesEl.appendChild(row);
+
+        const meta = document.createElement("div");
+        meta.className = "msg-meta";
+        meta.textContent = `${m.role === "user" ? "You" : "Bot"} • ${nowLabel()}`;
+        messagesEl.appendChild(meta);
+      });
+
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function clearChat() {
+      localStorage.removeItem(LS_CHAT);
+      messagesEl.innerHTML = "";
+    }
+
+    function getSavedUser() {
+      try {
+        return JSON.parse(localStorage.getItem(LS_USER) || "null");
+      } catch {
+        return null;
+      }
+    }
+
+    function setSavedUser(user) {
+      localStorage.setItem(LS_USER, JSON.stringify(user));
+    }
+
+    function showUserModal() {
+      userError.style.display = "none";
+      userError.textContent = "";
+      nameBlock.style.display = "none";
+      userNameInput.value = "";
+      userModal.classList.remove("user-hidden");
+      userIdInput.focus();
+    }
+
+    function hideUserModal() {
+      userModal.classList.add("user-hidden");
+    }
+
+    async function submitUserId(user_id, name = null) {
+      const payload = { user_id };
+      if (name) payload.name = name;
+
+      const res = await fetch(`${API_BASE}/api/user-id`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || "User validation failed");
+      return data;
+    }
+
+    async function ensureUser() {
+      const saved = getSavedUser();
+      if (saved?.user_id) {
+        return saved;
+      }
+      showUserModal();
       return null;
     }
-  }
 
-  function setSavedUser(user) {
-    localStorage.setItem(LS_USER, JSON.stringify(user));
-  }
+    async function sendToChatApi(user, message) {
+      const res = await fetch(`${API_BASE}/api/chat`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          user_id: user.user_id,
+          name: user.name || "",
+          message,
+          school_id: schoolSelect.value === "Optional" ? null : schoolSelect.value,
+        }),
+      });
 
-  function showUserModal() {
-    userError.style.display = "none";
-    userError.textContent = "";
-    nameBlock.style.display = "none";
-    userNameInput.value = "";
-    userModal.classList.remove("user-hidden");
-    userIdInput.focus();
-  }
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || "Chat failed");
+      return data.reply || "(no reply)";
+    }
 
-  function hideUserModal() {
-    userModal.classList.add("user-hidden");
-  }
+    async function loadSchools() {
+      try {
+        const res = await fetch(`${API_BASE}/api/schools`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const schools = data.schools || [];
 
-  async function submitUserId(user_id, name = null) {
-    const payload = { user_id };
-    if (name) payload.name = name;
+        schools.forEach(s => {
+          const opt = document.createElement("option");
+          opt.value = s.id;
+          opt.textContent = s.state ? `${s.name} (${s.state})` : s.name;
+          schoolSelect.appendChild(opt);
+          schoolsData[s.id] = s;
+        });
+      } catch (err) {
+        console.error("Failed to load schools", err);
+      }
+    }
 
-    const res = await fetch(`${API_BASE}/api/user-id`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
+    loadSchools();
+
+    // ---- Contact Card Logic
+    schoolSelect.addEventListener("change", () => {
+      const schoolId = schoolSelect.value;
+      const school = schoolsData[schoolId];
+
+      if (school && (school.contact_name || school.contact_email)) {
+        contactName.textContent = school.contact_name || "No Principal Name";
+        contactEmail.textContent = school.contact_email || "";
+        contactEmail.href = school.contact_email ? `mailto:${school.contact_email}` : "#";
+        contactPhone.textContent = school.contact_phone || "";
+        schoolContactCard.classList.remove("hidden");
+      } else {
+        schoolContactCard.classList.add("hidden");
+      }
     });
 
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.detail || "User validation failed");
-    return data;
-  }
-
-  async function ensureUser() {
-    const saved = getSavedUser();
-    if (saved?.user_id) {
-      chatHeaderTitle.textContent = saved.name ? `Hi, ${saved.name}` : "Support Bot";
-      return saved;
-    }
-    showUserModal();
-    return null;
-  }
-
-  async function sendToChatApi(user, message) {
-    const res = await fetch(`${API_BASE}/api/chat`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        user_id: user.user_id,
-        name: user.name || "",
-        message,
-      }),
+    draftEmailBtn.addEventListener("click", () => {
+      const schoolId = schoolSelect.value;
+      const school = schoolsData[schoolId];
+      if (school) {
+        const prompt = `Draft a professional email to ${school.contact_name || "the Principal"} at ${school.name} regarding `;
+        chatInput.value = prompt;
+        chatInput.focus();
+      }
     });
 
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.detail || "Chat failed");
-    return data.reply || "(no reply)";
-  }
+    draftReplyBtn.addEventListener("click", () => {
+      const current = chatInput.value.trim();
+      const prefix = "Draft a reply to this support request based on past solutions: ";
 
-  // ---- UI Events
-  chatLauncher.addEventListener("click", async () => {
-    chatModal.classList.remove("chat-hidden");
-    loadChatFromLocalStorage();
+      // If user provided text, verify prefix
+      if (current) {
+        if (!current.startsWith(prefix)) {
+          chatInput.value = prefix + current;
+        }
+      } else {
+        // If empty, try to get last user message from history
+        const history = JSON.parse(localStorage.getItem(LS_CHAT) || "[]");
+        // Filter for messages from 'user'
+        const userMsgs = history.filter(m => m.role === "user");
+        const lastUserMsg = userMsgs.length ? userMsgs[userMsgs.length - 1].text : "";
 
-    const user = await ensureUser();
-    if (!user) return;
+        chatInput.value = prefix + lastUserMsg;
+      }
+      chatInput.focus();
+    });
 
-    if (!JSON.parse(localStorage.getItem(LS_CHAT) || "[]").length) {
-      addMessage("bot", "Hi! Ask me anything about MealManage admin support.");
-    }
-  });
+    // ---- UI Events
+    chatLauncher.addEventListener("click", async () => {
+      chatModal.classList.remove("chat-hidden");
+      loadChatFromLocalStorage();
 
-  closeBtn.addEventListener("click", () => {
-    chatModal.classList.add("chat-hidden");
-  });
+      const user = await ensureUser();
+      if (!user) return;
 
-  clearBtn.addEventListener("click", () => {
-    clearChat();
-    addMessage("bot", "Chat cleared. How can I help?");
-  });
+      if (!JSON.parse(localStorage.getItem(LS_CHAT) || "[]").length) {
+        addMessage("bot", "Hi! I'm your MealManage Admin Assistant. I can help you:\n\n1. **Find School IDs** & Contact Principals\n2. **Draft Replies** to support tickets (use the ✨ button)\n3. **Answer FAQs** about the platform");
+      }
+    });
 
-  cancelUserBtn.addEventListener("click", () => {
-    hideUserModal();
-    chatModal.classList.add("chat-hidden");
-  });
+    closeBtn.addEventListener("click", () => {
+      chatModal.classList.add("chat-hidden");
+    });
 
-  userForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const user_id = userIdInput.value.trim();
-    const name = userNameInput.value.trim();
+    clearBtn.addEventListener("click", () => {
+      clearChat();
+      addMessage("bot", "Chat cleared. How can I help?");
+    });
 
-    if (!user_id) {
-      userError.textContent = "Please enter a User ID.";
-      userError.style.display = "block";
-      return;
-    }
+    cancelUserBtn.addEventListener("click", () => {
+      hideUserModal();
+      chatModal.classList.add("chat-hidden");
+    });
 
-    try {
-      const result = await submitUserId(user_id, name || null);
+    userForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const user_id = userIdInput.value.trim();
+      const name = userNameInput.value.trim();
 
-      if (result.needs_name) {
-        nameBlock.style.display = "block";
-        userError.textContent = "New user detected. Please enter your name.";
+      if (!user_id) {
+        userError.textContent = "Please enter a User ID.";
         userError.style.display = "block";
-        userNameInput.focus();
         return;
       }
 
-      const u = result.user;
-      setSavedUser({ user_id: u.user_id, name: u.name });
-      chatHeaderTitle.textContent = `Hi, ${u.name}`;
+      try {
+        const result = await submitUserId(user_id, name || null);
 
-      hideUserModal();
-      addMessage("bot", u.existed ? `Welcome back, ${u.name}! 👋` : `Welcome, ${u.name}! 👋`);
-    } catch (err) {
-      userError.textContent = err.message || "Failed to save user.";
-      userError.style.display = "block";
+        if (result.needs_name) {
+          nameBlock.style.display = "block";
+          userError.textContent = "New user detected. Please enter your name.";
+          userError.style.display = "block";
+          userNameInput.focus();
+          return;
+        }
+
+        const u = result.user;
+        setSavedUser({ user_id: u.user_id, name: u.name });
+
+        hideUserModal();
+        addMessage("bot", u.existed ? `Welcome back, ${u.name}! 👋` : `Welcome, ${u.name}! 👋`);
+      } catch (err) {
+        userError.textContent = err.message || "Failed to save user.";
+        userError.style.display = "block";
+      }
+    });
+
+    async function handleSend() {
+      const text = chatInput.value.trim();
+      if (!text) return;
+
+      const user = getSavedUser();
+      if (!user) {
+        showUserModal();
+        return;
+      }
+
+      addMessage("user", text);
+      chatInput.value = "";
+
+      try {
+        const reply = await sendToChatApi(user, text);
+        addMessage("bot", reply);
+      } catch (err) {
+        addMessage("bot", "Sorry—backend failed. Check server logs.");
+        console.error(err);
+      }
     }
-  });
 
-  async function handleSend() {
-    const text = chatInput.value.trim();
-    if (!text) return;
-
-    const user = getSavedUser();
-    if (!user) {
-      showUserModal();
-      return;
-    }
-
-    addMessage("user", text);
-    chatInput.value = "";
-
-    try {
-      const reply = await sendToChatApi(user, text);
-      addMessage("bot", reply);
-    } catch (err) {
-      addMessage("bot", "Sorry—backend failed. Check server logs.");
-      console.error(err);
-    }
-  }
-
-  sendBtn.addEventListener("click", handleSend);
-  chatInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") handleSend();
-  });
-</script>
+    sendBtn.addEventListener("click", handleSend);
+    chatInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handleSend();
+    });
+  </script>
 </body>
-</html>
 
+</html>

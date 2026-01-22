@@ -1,19 +1,21 @@
+import csv
 import os
+import re
 from typing import List, Dict, Tuple
 
 from pypdf import PdfReader
 
-from llm_client import embed_texts
+from llm_client import embed_texts, transcribe_audio
 from rag.local_vector_store import LocalVectorStore, VectorRecord
 
 
 def list_knowledge_files(knowledge_dir: str) -> List[str]:
     files = []
+    # Approved extensions including audio
+    exts = (".txt", ".md", ".pdf", ".csv", ".mp3", ".mp4", ".mpeg", ".mpga", ".m4a", ".wav", ".webm")
     for name in os.listdir(knowledge_dir):
         p = os.path.join(knowledge_dir, name)
-        if os.path.isfile(p) and (
-            name.endswith(".txt") or name.endswith(".md") or name.endswith(".pdf")
-        ):
+        if os.path.isfile(p) and name.lower().endswith(exts):
             files.append(p)
     return sorted(files)
 
@@ -33,9 +35,72 @@ def read_pdf_file(path: str) -> str:
     return "\n\n".join(parts)
 
 
+def read_csv_file(path: str) -> str:
+    filename = os.path.basename(path)
+    parts = []
+    
+    # Special handling for MealSchool.csv using regex due to malformed JSON
+    # (We keep this because standard CSV parsers fail on that specific file)
+    if "MealSchool.csv" in filename:
+        pattern = re.compile(r'^(\d+),.*,"([^"]+)",[^,]+,\d+,')
+        with open(path, "r", encoding="utf-8") as f:
+            for line in f:
+                match = pattern.search(line)
+                if match:
+                    sid = match.group(1)
+                    name = match.group(2)
+                    parts.append(f"School: {name} (ID: {sid})")
+        return "\n\n---\n\n".join(parts)
+
+    # Generic CSV handling for all other tables/databases
+    # This reads the header row and formats every other row as:
+    # "Column1: Value1\nColumn2: Value2..."
+    try:
+        with open(path, "r", encoding="utf-8", newline="") as f:
+            # Check if file has a header
+            sample = f.read(2048)
+            f.seek(0)
+            has_header = csv.Sniffer().has_header(sample)
+            
+            if has_header:
+                reader = csv.DictReader(f)
+                for row in reader:
+                    # Filter out empty values to keep chunks clean
+                    clean_row = {k: v.strip() for k, v in row.items() if v and v.strip()}
+                    if not clean_row:
+                        continue
+                    
+                    # Create a text block for this row
+                    # Add Filename context so RAG knows where it came from
+                    lines = [f"Source: {filename}"] 
+                    for k, v in clean_row.items():
+                        lines.append(f"{k}: {v}")
+                    
+                    parts.append("\n".join(lines))
+            else:
+                # Fallback for no header: just comma separated
+                reader = csv.reader(f)
+                for row in reader:
+                    cleaned = [c.strip() for c in row if c.strip()]
+                    if cleaned:
+                        parts.append(f"Source: {filename}\n" + ", ".join(cleaned))
+
+    except Exception as e:
+        print(f"Error parsing CSV {filename}: {e}")
+        return ""
+
+    return "\n\n---\n\n".join(parts)
+
+
 def load_file_text(path: str) -> str:
-    if path.endswith(".pdf"):
+    ext = os.path.splitext(path)[1].lower()
+    if ext == ".pdf":
         return read_pdf_file(path)
+    if ext == ".csv":
+        return read_csv_file(path)
+    if ext in (".mp3", ".mp4", ".mpeg", ".mpga", ".m4a", ".wav", ".webm"):
+        print(f"Transcribing audio: {os.path.basename(path)} ...")
+        return transcribe_audio(path)
     return read_text_file(path)
 
 
@@ -75,6 +140,7 @@ def build_chunks_from_files(knowledge_dir: str) -> Tuple[List[str], List[str], L
             text = load_file_text(fp)
         except Exception as e:
             # skip unreadable files but keep going
+            print(f"Error reading {filename}: {e}")
             continue
 
         chunks = simple_chunk_text(text)
@@ -95,7 +161,7 @@ def ingest_knowledge_folder_to_local_store(store_path: str) -> Dict:
     if not docs:
         return {
             "ok": False,
-            "detail": "No ingestible files found (.txt/.md/.pdf) or files were empty/unreadable.",
+            "detail": "No ingestible files found (.txt/.md/.pdf/.csv) or files were empty/unreadable.",
             "knowledge_dir": knowledge_dir,
         }
 

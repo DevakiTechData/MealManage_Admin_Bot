@@ -54,7 +54,12 @@ def generate_bot_reply_rag(
         context_block = ""
 
     instructions = (
-        "You are a helpful support bot for MealManage.\n"
+        "You are a helpful MealManage Admin Assistant.\n"
+        "Capabilities:\n"
+        "1. School Info: If users ask about a school ID, use the provided context.\n"
+        "2. Contacts: Remind users they can select a school in the dropdown to see the Principal's Contact Card.\n"
+        "3. Drafts: If users want to reply to a ticket, suggest using the '✨' button for smart defaults.\n"
+        "4. Knowledge: Answer FAQs based on the provided MealManage documentation.\n\n"
         "Use ONLY the provided CONTEXT to answer factual questions about the app/policies.\n"
         "If the answer is not in CONTEXT, say you don't have that info and ask what document or detail is missing.\n"
         "Keep answers short and actionable.\n"
@@ -75,4 +80,25 @@ def generate_bot_reply_rag(
 
     text = (resp.output_text or "").strip()
     return text if text else "I’m not sure—can you rephrase your question?"
+
+
+def transcribe_audio(file_path: str) -> str:
+    """
+    Transcribes audio file using OpenAI Whisper model.
+    """
+    client = _get_client()
+    if not os.path.exists(file_path):
+        return ""
+    
+    try:
+        with open(file_path, "rb") as audio_file:
+            transcript = client.audio.transcriptions.create(
+                model="whisper-1", 
+                file=audio_file,
+                response_format="text"
+            )
+        return transcript
+    except Exception as e:
+        print(f"Transcription error for {file_path}: {e}")
+        return ""
 

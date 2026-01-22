@@ -22,7 +22,7 @@ from rag.ingest_local import ingest_knowledge_folder_to_local_store
 
 # Load backend/.env
 BASE_DIR = os.path.dirname(__file__)
-load_dotenv(os.path.join(BASE_DIR, ".env"))
+load_dotenv(os.path.join(BASE_DIR, "..", ".env"))
 
 app = FastAPI(title="Chatbot Backend", version="2.0.0")
 
@@ -136,6 +136,71 @@ class ChatRequest(BaseModel):
     user_id: str
     message: str
     name: Optional[str] = None
+
+
+# -----------------
+# API: School List
+# -----------------
+
+def load_schools_from_csv() -> List[Dict]:
+    """
+    Reads bot/backend/knowledge/MealSchool.csv and returns
+    a list of {id, name, state} for the UI dropdown.
+    Uses regex because the CSV has malformed multiline JSON fields.
+    """
+    csv_path = os.path.join(os.path.dirname(__file__), "knowledge", "MealSchool.csv")
+    if not os.path.exists(csv_path):
+        return []
+
+    schools = []
+    # Pattern: start with ID, ..., quoted Name, subdomain, int(school_id), ...
+    # Example: 1, ... ,"CHALLENGE CHARTER SCHOOL",ccs,1,
+    pattern = re.compile(r'^(\d+),.*,"([^"]+)",[^,]+,\d+,')
+
+    try:
+        with open(csv_path, "r", encoding="utf-8") as f:
+            for line in f:
+                match = pattern.search(line)
+                if match:
+                    # Clean the line by removing the multiline JSON part starting with ,"{
+                    # This allows standard CSV parsing of the initial fields
+                    clean_line = line.split(',"{')[0]
+                    # csv.reader expects an iterable, so we wrap the string in a list
+                    reader = csv.reader([clean_line])
+                    try:
+                        row = next(reader)
+                        # Ensure we have enough columns
+                        if len(row) > 11:
+                            sid = row[0]
+                            # index 6: contactPEmail, 7: contactPName, 8: contactPPhone
+                            # index 11: schoolName
+                            contact_email = row[6] if row[6] != "NULL" else ""
+                            contact_name = row[7] if row[7] != "NULL" else ""
+                            contact_phone = row[8] if row[8] != "NULL" else ""
+                            name = row[11]
+                            
+                            schools.append({
+                                "id": sid, 
+                                "name": name, 
+                                "state": "", # Still hard to reach
+                                "contact_email": contact_email,
+                                "contact_name": contact_name,
+                                "contact_phone": contact_phone
+                            })
+                    except Exception as parse_err:
+                        print(f"Error parsing line for school {match.group(1)}: {parse_err}")
+    except Exception as e:
+        print(f"Error loading schools csv: {e}")
+        return []
+    
+    # Sort alphabetically by name
+    schools.sort(key=lambda x: x["name"])
+    return schools
+
+
+@app.get("/api/schools")
+def get_schools():
+    return {"schools": load_schools_from_csv()}
 
 
 @app.get("/health")

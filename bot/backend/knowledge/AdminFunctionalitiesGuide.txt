@@ -1,0 +1,61 @@
+# MealManage Admin Functionalities Guide
+
+This document describes common admin tasks and how to perform them in the MealManage system.
+
+## Student Management
+
+### 1. Add Student
+**Description:** After successful login, Manage>>Schools>>Manage Students>>Add Student
+
+### 2. Edit Student
+**Description:** Go to Manage >> School >> Manage Student. From the Student list table, click the Edit icon under the Action column.
+
+### 3. Delete Student
+**Description:** Go to Manage >> School >> Manage Student. From the Student list table, click the Delete icon under the Action column.
+
+### 4. Send Parent Notification Link to Parent
+**Description:** Go to Manage >> School >> Manage Student. From the Student list table, click the Notification icon under the Action column.
+
+### 5. Import Students
+**Description:** Go to Manage >> School >> Import Students. Choose the correct file and click on proceed
+
+### 6. Student Lookup
+**Description:** Go to Manage >> School >> Student lookup
+
+## Menu Management
+
+### 7. View Menu
+**Description:** Go to Manage >>Menus >>View Menus
+
+### 8. Edit Cut-off Settings
+**Description:** Go to Manage >>Menus>>View Menus. From the menus list table, click the edit icon under the cutoff Date column, select Cut-off Date and click on save button
+
+## Order Management
+
+### 9. View/Manage Orders
+**Description:** Go to Manage >>Orders >>View/Manage Orders
+
+## Payment Management
+
+### 10. Add Payments
+**Description:** Go to Manage >>Payments >>Add payments. From the student list, click the add payment icon under the Action Column. Enter the amount Click on submit button
+
+### 11. Transfer Payment Adjust Payment
+**Description:** Go to Manage >>Payments >>Add payments. From the student list, click the Transfer icon under the Action Column
+
+### 12. Payment Adjustment
+**Description:** Payment adjustments and modifications
+
+### 13. Import/Export Account Balances
+**Description:** Import or export student account balance information
+
+### 14. Add Transaction
+**Description:** Add financial transactions to student accounts
+
+## Reporting
+
+### 15. Meal Reports
+**Description:** Generate reports for meal statistics and usage
+
+### 16. Claim Report
+**Description:** Generate claim reports for reimbursement purposes
