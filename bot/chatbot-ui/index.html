@@ -27,6 +27,11 @@
           <input id="userNameInput" placeholder="Your name" autocomplete="off" />
         </div>
 
+        <div>
+          <label for="userSchoolInput">School</label>
+          <input id="userSchoolInput" placeholder="e.g., Evansville Lutheran School" autocomplete="off" />
+        </div>
+
         <div class="user-actions">
           <button type="button" id="cancelUserBtn" class="btn">Cancel</button>
           <button type="submit" class="btn btn-accent">Continue</button>
@@ -39,33 +44,33 @@
 
   <!-- Chat Launcher -->
   <button id="chatLauncher" class="chat-launcher" aria-label="Open chat">
-    <img src="assets/admin.png" alt="Admin Bot" class="chat-launcher-img" />
+    <span class="chat-launcher-text" aria-hidden="true">MA</span>
   </button>
 
   <!-- Chat Modal -->
   <div id="chatModal" class="chat-modal chat-hidden">
     <div class="chat-header">
       <div class="chat-header-left">
-        <div class="chat-avatar-text">MA</div>
+        <div class="chat-avatar-logo">
+          <img src="assets/logo.png" alt="MealManage" class="chat-logo" />
+        </div>
         <div class="chat-title">
-          <strong id="chatHeaderTitle">MealManage Assistant</strong>
-          <span id="chatHeaderStatus">Always here to help</span>
+          <strong id="chatHeaderTitle">Ask MMSA</strong>
         </div>
       </div>
 
       <div class="chat-header-actions">
-        <button id="clearBtn" aria-label="Clear chat">🗑️</button>
-        <button id="closeBtn" aria-label="Close chat">✕</button>
+        <button id="closeBtn" aria-label="Close chat" title="Close">×</button>
       </div>
     </div>
 
-    <!-- New School ID Banner -->
+    <!-- School (read-only, taken from logged-in user profile) -->
     <div class="school-id-banner">
-      <span>SCHOOL ID</span>
-      <select class="school-id-select">
-        <option>✓ Optional</option>
-      </select>
+      <span>SCHOOL</span>
+      <div id="schoolNameDisplay" style="font-weight:600;">—</div>
     </div>
+
+    <!-- Default: Support Assistant (no mode buttons) -->
 
     <!-- School Contact Card -->
     <div id="schoolContactCard" class="contact-card hidden">
@@ -80,21 +85,89 @@
       </div>
       <div class="contact-actions">
         <button id="draftEmailBtn" class="action-btn action-btn-primary">
-          <span>✉️</span> Draft Email
+          Draft Email
         </button>
       </div>
     </div>
 
     <div id="messages" class="chat-messages"></div>
 
+    <!-- Floating refresh (clear chat) button -->
+    <button id="clearBtn" class="chat-refresh-btn" aria-label="Clear chat" title="Clear chat">⟳</button>
+
+    <div id="attachmentBar" class="attachment-bar hidden">
+      <span>Attached:</span>
+      <span id="attachmentName" class="attachment-name"></span>
+      <button id="removeAttachmentBtn" type="button" class="attachment-remove-btn">Remove</button>
+    </div>
+
     <div class="chat-composer">
-      <div class="composer-tools">
-        <button id="draftReplyBtn" class="tool-btn" title="Draft Reply based on past solutions">
-          ✨
-        </button>
-      </div>
       <input id="chatInput" class="chat-input" placeholder="Type your message..." />
+      <input id="fileInput" type="file" class="file-input" />
+      <button id="attachBtn" class="attach-btn" type="button" aria-label="Attach file" title="Attach file">
+        <svg class="attach-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path
+            d="M21.44 11.05l-8.49 8.49a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.19 9.19a2 2 0 01-2.83-2.83l8.49-8.49"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
       <button id="sendBtn" class="send-btn" aria-label="Send">Send</button>
+    </div>
+  </div>
+
+  <!-- Support Request Review Modal -->
+  <div id="supportRequestModal" class="user-modal user-hidden" aria-hidden="true">
+    <div class="user-card support-card">
+      <h2>Support Request</h2>
+      <p>Review and submit your request.</p>
+
+      <form id="supportRequestForm" class="user-form">
+        <div>
+          <label for="srIssue">Issue</label>
+          <select id="srIssue">
+            <option value="" selected>Select Type</option>
+            <option value="pending">pending</option>
+            <option value="Menus">Menus</option>
+            <option value="Payments">Payments</option>
+            <option value="Reports">Reports</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="srStatus">Status</label>
+          <select id="srStatus">
+            <option value="New">New</option>
+          </select>
+        </div>
+        <div>
+          <label for="srTitle">Title</label>
+          <input id="srTitle" autocomplete="off" placeholder="Please provide issue title" />
+        </div>
+        <div>
+          <label for="srDescription">Description</label>
+          <textarea id="srDescription" rows="8" placeholder="Please provide a short description of issue or inquiry"></textarea>
+        </div>
+        <div>
+          <label>Attachment</label>
+          <div class="sr-attach-row">
+            <input id="srFileInput" type="file" class="file-input" />
+            <button id="srChooseFileBtn" type="button" class="btn">Choose File</button>
+            <span id="srAttachment" class="sr-attachment-name">No file chosen</span>
+          </div>
+        </div>
+
+        <div class="user-actions">
+          <button type="button" id="srCancelBtn" class="btn">Cancel</button>
+          <button type="submit" id="srSubmitBtn" class="btn btn-accent">Save</button>
+        </div>
+
+        <div id="srError" class="user-error" style="display:none;"></div>
+      </form>
     </div>
   </div>
 
@@ -109,8 +182,12 @@
     const clearBtn = document.getElementById("clearBtn");
     const messagesEl = document.getElementById("messages");
     const chatInput = document.getElementById("chatInput");
+    const fileInput = document.getElementById("fileInput");
+    const attachBtn = document.getElementById("attachBtn");
     const sendBtn = document.getElementById("sendBtn");
-    const schoolSelect = document.querySelector(".school-id-select");
+    const attachmentBar = document.getElementById("attachmentBar");
+    const attachmentNameEl = document.getElementById("attachmentName");
+    const removeAttachmentBtn = document.getElementById("removeAttachmentBtn");
 
     // Contact Card Elements
     const schoolContactCard = document.getElementById("schoolContactCard");
@@ -118,7 +195,19 @@
     const contactEmail = document.getElementById("contactEmail");
     const contactPhone = document.getElementById("contactPhone");
     const draftEmailBtn = document.getElementById("draftEmailBtn");
-    const draftReplyBtn = document.getElementById("draftReplyBtn");
+    // Support Request review modal
+    const supportRequestModal = document.getElementById("supportRequestModal");
+    const supportRequestForm = document.getElementById("supportRequestForm");
+    const srIssue = document.getElementById("srIssue");
+    const srStatus = document.getElementById("srStatus");
+    const srTitle = document.getElementById("srTitle");
+    const srDescription = document.getElementById("srDescription");
+    const srFileInput = document.getElementById("srFileInput");
+    const srChooseFileBtn = document.getElementById("srChooseFileBtn");
+    const srAttachment = document.getElementById("srAttachment");
+    const srCancelBtn = document.getElementById("srCancelBtn");
+    const srSubmitBtn = document.getElementById("srSubmitBtn");
+    const srError = document.getElementById("srError");
 
     let schoolsData = {}; // Map of id -> school object
 
@@ -127,14 +216,179 @@
     const userIdInput = document.getElementById("userIdInput");
     const nameBlock = document.getElementById("nameBlock");
     const userNameInput = document.getElementById("userNameInput");
+    const userSchoolInput = document.getElementById("userSchoolInput");
     const userError = document.getElementById("userError");
     const cancelUserBtn = document.getElementById("cancelUserBtn");
 
     const chatHeaderTitle = document.getElementById("chatHeaderTitle");
+    const schoolNameDisplay = document.getElementById("schoolNameDisplay");
 
     // ---- Local Storage keys
-    const LS_USER = "mm_user"; // { user_id, name }
+    const LS_USER = "mm_user"; // { user_id, name, school_name }
     const LS_CHAT = "mm_chat"; // [{role,text,ts}]
+    const LEGACY_SYSTEM_MESSAGES = new Set([
+      "Chat cleared. How can I help?",
+      // Old numbered welcome (older UI versions)
+      "1) Hello Devaki.\n2) Ask your support question or\ndescribe the issue.\n3) I can answer or draft a support\nrequest.",
+      // Older “how can I help” welcome variants
+      "Hello Devaki — how can I help? Tell me what you’re trying to do or what issue you’re seeing, and I can answer or draft a support request.",
+    ]);
+
+    // Support attachment state (uploaded file stored on backend)
+    let pendingAttachment = null; // { stored_name, original_name }
+    const attachBtnDefaultHtml = attachBtn ? attachBtn.innerHTML : "";
+
+    // Current draft being reviewed/submitted
+    let currentSupportDraft = null;
+    let currentSupportDraftUser = null;
+
+    // Inactivity prompts (Apple-style)
+    let inactivityT1 = null;
+    let inactivityT2 = null;
+    let inactivityPrompted1 = false;
+    let inactivityPrompted2 = false;
+
+    function setPendingAttachment(att) {
+      pendingAttachment = att;
+      if (pendingAttachment && pendingAttachment.original_name) {
+        attachmentNameEl.textContent = pendingAttachment.original_name;
+        attachmentBar.classList.remove("hidden");
+        chatModal.classList.add("has-attachment");
+      } else {
+        attachmentNameEl.textContent = "";
+        attachmentBar.classList.add("hidden");
+        chatModal.classList.remove("has-attachment");
+      }
+      updateSendEnabled();
+    }
+
+    function clearPendingAttachment() {
+      setPendingAttachment(null);
+      if (fileInput) fileInput.value = "";
+    }
+
+    function updateSendEnabled() {
+      const hasText = !!(chatInput?.value || "").trim();
+      const hasAttachment = !!pendingAttachment?.stored_name;
+      sendBtn.disabled = !(hasText || hasAttachment);
+      sendBtn.style.opacity = sendBtn.disabled ? "0.7" : "1";
+      sendBtn.style.cursor = sendBtn.disabled ? "not-allowed" : "pointer";
+    }
+
+    function hideSupportRequestModal() {
+      supportRequestModal.classList.add("user-hidden");
+      supportRequestModal.setAttribute("aria-hidden", "true");
+      srError.style.display = "none";
+      srError.textContent = "";
+      currentSupportDraft = null;
+      currentSupportDraftUser = null;
+    }
+
+    function showSupportRequestModal(user, draft) {
+      currentSupportDraft = draft;
+      currentSupportDraftUser = user;
+      srError.style.display = "none";
+      srError.textContent = "";
+
+      // Prefer selected issue type (from welcome buttons) if present.
+      const preferredIssue = selectedIssueType ? selectedIssueType : (draft.issue || "Other").toString();
+      srIssue.value = preferredIssue;
+      srStatus.value = (draft.status || "New").toString();
+      srTitle.value = (draft.title || "Support request").toString();
+      srDescription.value = (draft.description || "").toString();
+      srAttachment.textContent = pendingAttachment?.original_name
+        ? pendingAttachment.original_name
+        : "No file chosen";
+
+      supportRequestModal.classList.remove("user-hidden");
+      supportRequestModal.setAttribute("aria-hidden", "false");
+      srTitle.focus();
+    }
+
+    function sanitizeBotText(text) {
+      let t = (text || "").toString();
+      // Remove markdown asterisks
+      t = t.replace(/\*/g, "");
+      // Remove emoji / pictographs (best-effort)
+      try {
+        t = t.replace(/\p{Extended_Pictographic}/gu, "");
+      } catch {
+        // ignore if unsupported
+      }
+      // Preserve newlines for numbered answers
+      t = t.replace(/\r\n/g, "\n");
+      // Trim each line but keep line breaks
+      t = t
+        .split("\n")
+        .map(line => line.trimEnd())
+        .join("\n")
+        .trim();
+      return t;
+    }
+
+    function addBotNotice(text) {
+      const row = document.createElement("div");
+      row.className = "msg-row bot";
+
+      const bubble = document.createElement("div");
+      bubble.className = "bubble bot welcome"; // light grey card style
+      bubble.textContent = sanitizeBotText(text);
+
+      row.appendChild(bubble);
+      messagesEl.appendChild(row);
+
+      const meta = document.createElement("div");
+      meta.className = "msg-meta";
+      meta.textContent = `Bot • ${nowLabel()}`;
+      messagesEl.appendChild(meta);
+
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+      saveChatToLocalStorage("bot", text);
+    }
+
+    function clearInactivityTimers() {
+      if (inactivityT1) clearTimeout(inactivityT1);
+      if (inactivityT2) clearTimeout(inactivityT2);
+      inactivityT1 = null;
+      inactivityT2 = null;
+    }
+
+    function scheduleInactivityPrompts() {
+      clearInactivityTimers();
+
+      // reset prompt flags when the user interacts again
+      inactivityPrompted1 = false;
+      inactivityPrompted2 = false;
+
+      // Demo-friendly timings (can be adjusted)
+      // NOTE: Browsers may throttle timers in background tabs.
+      const ms1 = 30 * 1000; // 30 seconds
+      const ms2 = 60 * 1000; // 60 seconds
+
+      inactivityT1 = setTimeout(() => {
+        if (chatModal.classList.contains("chat-hidden")) return;
+        if (inactivityPrompted1) return;
+        inactivityPrompted1 = true;
+        addBotNotice("Would you like to continue the chat?");
+      }, ms1);
+
+      inactivityT2 = setTimeout(() => {
+        if (chatModal.classList.contains("chat-hidden")) return;
+        if (inactivityPrompted2) return;
+        inactivityPrompted2 = true;
+        addBotNotice("We have not heard from you for some time. Do you wish to continue to chat?");
+      }, ms2);
+    }
+
+    function firstName(name) {
+      const n = (name || "").trim();
+      return n ? n.split(/\s+/)[0] : "";
+    }
+
+    // Default behavior: Support Assistant (no modes)
+    function ensureHeader() {
+      chatHeaderTitle.textContent = "Ask MMSA";
+    }
 
     function nowLabel() {
       return "now";
@@ -146,7 +400,7 @@
 
       const bubble = document.createElement("div");
       bubble.className = `bubble ${role}`;
-      bubble.textContent = text;
+      bubble.textContent = role === "bot" ? sanitizeBotText(text) : text;
 
       row.appendChild(bubble);
       messagesEl.appendChild(row);
@@ -163,12 +417,49 @@
 
     function saveChatToLocalStorage(role, text) {
       const existing = JSON.parse(localStorage.getItem(LS_CHAT) || "[]");
-      existing.push({ role, text, ts: Date.now() });
+      const safeText = role === "bot" ? sanitizeBotText(text) : text;
+      existing.push({ role, text: safeText, ts: Date.now() });
       localStorage.setItem(LS_CHAT, JSON.stringify(existing));
     }
 
+    function getChatItems() {
+      // Filter out legacy/system messages from older UI versions
+      let items = [];
+      try {
+        items = JSON.parse(localStorage.getItem(LS_CHAT) || "[]");
+      } catch {
+        items = [];
+      }
+      const filtered = (items || []).filter(m => {
+        let t = (m?.text || "").trim();
+        if (!t) return false;
+        if (LEGACY_SYSTEM_MESSAGES.has(t)) return false;
+        // Remove older numbered welcome variants (best-effort)
+        if (m?.role === "bot" && /^1\)\s*hello\b/i.test(t) && /2\)\s*ask\b/i.test(t)) return false;
+        // Remove older “how can I help” welcome variants that conflict with Apple-style card
+        if (
+          m?.role === "bot" &&
+          /^hello\b/i.test(t) &&
+          /how can i help\?/i.test(t) &&
+          /tell me what you(?:’|')re trying to do/i.test(t)
+        ) {
+          return false;
+        }
+      // (keep previous Apple-style welcome messages; we are reverting to that format)
+        // Remove any legacy markdown-y bot messages from old UI versions
+        if (m?.role === "bot" && t.includes("**")) return false;
+        return true;
+      });
+
+      // If we removed anything, persist the cleaned list
+      if ((items || []).length !== filtered.length) {
+        localStorage.setItem(LS_CHAT, JSON.stringify(filtered));
+      }
+      return filtered;
+    }
+
     function loadChatFromLocalStorage() {
-      const items = JSON.parse(localStorage.getItem(LS_CHAT) || "[]");
+      const items = getChatItems();
       if (!items.length) return;
 
       items.forEach(m => {
@@ -177,7 +468,7 @@
 
         const bubble = document.createElement("div");
         bubble.className = `bubble ${m.role}`;
-        bubble.textContent = m.text;
+        bubble.textContent = m.role === "bot" ? sanitizeBotText(m.text) : m.text;
 
         row.appendChild(bubble);
         messagesEl.appendChild(row);
@@ -194,6 +485,71 @@
     function clearChat() {
       localStorage.removeItem(LS_CHAT);
       messagesEl.innerHTML = "";
+      clearPendingAttachment();
+      updateSendEnabled();
+    }
+
+    function showWelcome(user) {
+      const fn = firstName(user?.name || "");
+      ensureHeader();
+
+      // Render as a light “info card” (Apple-style)
+      const row = document.createElement("div");
+      row.className = "msg-row bot";
+
+      const bubble = document.createElement("div");
+      bubble.className = "bubble bot welcome";
+
+      const header = document.createElement("div");
+      header.className = "welcome-title";
+      header.textContent = `Hello${fn ? " " + fn : ""}, I'm MealManage Support Assistant.`;
+
+      const sub = document.createElement("div");
+      sub.className = "welcome-sub";
+      sub.textContent =
+        "I can answer questions about MealManage, help you get support, assist with a request, and more.";
+
+      const examples = document.createElement("div");
+      examples.className = "welcome-examples";
+      examples.textContent = [
+        "",
+        "Some things you can ask me:",
+        "- Claim report not generating",
+        "- Refund or reverse a payment",
+        "- Publish a menu or update cut-off time",
+        "- Parents can\u2019t place orders",
+        "- Add/import students",
+      ].join("\n");
+
+      bubble.appendChild(header);
+      bubble.appendChild(sub);
+      bubble.appendChild(examples);
+      row.appendChild(bubble);
+      messagesEl.appendChild(row);
+
+      const meta = document.createElement("div");
+      meta.className = "msg-meta";
+      meta.textContent = `Bot • ${nowLabel()}`;
+      messagesEl.appendChild(meta);
+
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+      saveChatToLocalStorage(
+        "bot",
+        [
+          `Hello${fn ? " " + fn : ""}, I'm MealManage Support Assistant.`,
+          "I can answer questions about MealManage, help you get support, assist with a request, and more.",
+          "",
+          "Some things you can ask me:",
+          "- Claim report not generating",
+          "- Refund or reverse a payment",
+          "- Publish a menu or update cut-off time",
+          "- Parents can\u2019t place orders",
+          "- Add/import students",
+        ].join("\n")
+      );
+
+      // Separate follow-up bubble (Apple-style)
+      addMessage("bot", "How may I help you today?");
     }
 
     function getSavedUser() {
@@ -208,11 +564,21 @@
       localStorage.setItem(LS_USER, JSON.stringify(user));
     }
 
+    function refreshSchoolLabel() {
+      const u = getSavedUser();
+      const school = (u?.school_name || "").trim();
+      schoolNameDisplay.textContent = school || "—";
+    }
+
     function showUserModal() {
+      // Hide the chat UI while logging in, so the modal is the only thing visible.
+      chatModal.classList.add("chat-hidden");
+      messagesEl.innerHTML = "";
       userError.style.display = "none";
       userError.textContent = "";
       nameBlock.style.display = "none";
       userNameInput.value = "";
+      userSchoolInput.value = (getSavedUser()?.school_name || "").trim();
       userModal.classList.remove("user-hidden");
       userIdInput.focus();
     }
@@ -238,7 +604,8 @@
 
     async function ensureUser() {
       const saved = getSavedUser();
-      if (saved?.user_id) {
+      // If school_name missing, force capture it once (since in real MealManage it comes from login)
+      if (saved?.user_id && (saved?.school_name || "").trim()) {
         return saved;
       }
       showUserModal();
@@ -253,7 +620,7 @@
           user_id: user.user_id,
           name: user.name || "",
           message,
-          school_id: schoolSelect.value === "Optional" ? null : schoolSelect.value,
+          school_name: user.school_name || "",
         }),
       });
 
@@ -262,94 +629,174 @@
       return data.reply || "(no reply)";
     }
 
-    async function loadSchools() {
+    async function ensureSupportIndex() {
+      // Best-effort: build support index if not already built.
       try {
-        const res = await fetch(`${API_BASE}/api/schools`);
-        if (!res.ok) return;
-        const data = await res.json();
-        const schools = data.schools || [];
-
-        schools.forEach(s => {
-          const opt = document.createElement("option");
-          opt.value = s.id;
-          opt.textContent = s.state ? `${s.name} (${s.state})` : s.name;
-          schoolSelect.appendChild(opt);
-          schoolsData[s.id] = s;
-        });
-      } catch (err) {
-        console.error("Failed to load schools", err);
+        await fetch(`${API_BASE}/api/ingest/support`, { method: "POST" });
+      } catch (e) {
+        // ignore
       }
     }
 
-    loadSchools();
+    function formatSupportDraft(draft) {
+      const att = pendingAttachment?.original_name ? pendingAttachment.original_name : "";
+      return [
+        "Support request draft:",
+        `Issue: ${draft.issue}`,
+        `Status: ${draft.status}`,
+        `Title: ${draft.title}`,
+        ...(att ? [`Attachment: ${att}`] : []),
+        "",
+        "Description:",
+        draft.description,
+        "",
+        "Suggested attachments:",
+        ...(draft.attachment_checklist || []).map(x => `- ${x}`),
+      ].join("\n");
+    }
 
-    // ---- Contact Card Logic
-    schoolSelect.addEventListener("change", () => {
-      const schoolId = schoolSelect.value;
-      const school = schoolsData[schoolId];
+    function addSupportDraftMessage(user, draft) {
+      const textForHistory = formatSupportDraft(draft);
 
-      if (school && (school.contact_name || school.contact_email)) {
-        contactName.textContent = school.contact_name || "No Principal Name";
-        contactEmail.textContent = school.contact_email || "";
-        contactEmail.href = school.contact_email ? `mailto:${school.contact_email}` : "#";
-        contactPhone.textContent = school.contact_phone || "";
-        schoolContactCard.classList.remove("hidden");
-      } else {
-        schoolContactCard.classList.add("hidden");
-      }
-    });
+      const row = document.createElement("div");
+      row.className = "msg-row bot";
 
-    draftEmailBtn.addEventListener("click", () => {
-      const schoolId = schoolSelect.value;
-      const school = schoolsData[schoolId];
-      if (school) {
-        const prompt = `Draft a professional email to ${school.contact_name || "the Principal"} at ${school.name} regarding `;
-        chatInput.value = prompt;
-        chatInput.focus();
-      }
-    });
+      const bubble = document.createElement("div");
+      bubble.className = "bubble bot";
 
-    draftReplyBtn.addEventListener("click", () => {
-      const current = chatInput.value.trim();
-      const prefix = "Draft a reply to this support request based on past solutions: ";
+      const pre = document.createElement("pre");
+      pre.style.margin = "0";
+      pre.style.whiteSpace = "pre-wrap";
+      pre.style.fontFamily = "inherit";
+      pre.textContent = textForHistory;
 
-      // If user provided text, verify prefix
-      if (current) {
-        if (!current.startsWith(prefix)) {
-          chatInput.value = prefix + current;
+      const actions = document.createElement("div");
+      actions.style.display = "flex";
+      actions.style.gap = "8px";
+      actions.style.marginTop = "10px";
+
+      const copyBtn = document.createElement("button");
+      copyBtn.className = "btn";
+      copyBtn.type = "button";
+      copyBtn.textContent = "Copy";
+
+      const openBtn = document.createElement("button");
+      openBtn.className = "sr-open-btn";
+      openBtn.type = "button";
+      openBtn.setAttribute("aria-label", "Open support request");
+      openBtn.setAttribute("title", "Open support request");
+      openBtn.innerHTML = `
+        <svg class="sr-open-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      `;
+
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(textForHistory);
+          addMessage("bot", "Draft copied to clipboard.");
+        } catch (e) {
+          addMessage(
+            "bot",
+            "Copy failed. Please manually select and copy the draft text."
+          );
         }
-      } else {
-        // If empty, try to get last user message from history
-        const history = JSON.parse(localStorage.getItem(LS_CHAT) || "[]");
-        // Filter for messages from 'user'
-        const userMsgs = history.filter(m => m.role === "user");
-        const lastUserMsg = userMsgs.length ? userMsgs[userMsgs.length - 1].text : "";
+      });
 
-        chatInput.value = prefix + lastUserMsg;
+      openBtn.addEventListener("click", () => {
+        showSupportRequestModal(user, draft);
+      });
+
+      actions.appendChild(copyBtn);
+      actions.appendChild(openBtn);
+
+      bubble.appendChild(pre);
+      bubble.appendChild(actions);
+      row.appendChild(bubble);
+      messagesEl.appendChild(row);
+
+      const meta = document.createElement("div");
+      meta.className = "msg-meta";
+      meta.textContent = `Bot • ${nowLabel()}`;
+      messagesEl.appendChild(meta);
+
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+
+      // Persist in local chat history (as text)
+      saveChatToLocalStorage("bot", textForHistory);
+    }
+
+    async function sendToSupportAssistApi(user, message) {
+      await ensureSupportIndex();
+      // Provide a small context window so vague follow-ups ("still facing issue") don't draft generic tickets.
+      const history = getChatItems();
+      const tail = history.slice(-6);
+      const context = tail
+        .map(m => `${m.role === "user" ? "User" : "Bot"}: ${(m.text || "").toString().trim()}`)
+        .join("\n")
+        .slice(0, 700);
+
+      const res = await fetch(`${API_BASE}/api/support/assist`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          user_id: user.user_id,
+          name: user.name || "",
+          message,
+          mode: "auto",
+          context,
+          attachment_name: pendingAttachment?.stored_name || "",
+          attachment_original_name: pendingAttachment?.original_name || "",
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || "Support assist failed");
+
+      if (data.intent === "answer" && data.answer) {
+        return { kind: "answer", text: data.answer };
       }
-      chatInput.focus();
-    });
+      if (data.intent === "draft_ticket" && data.draft) {
+        return { kind: "draft", draft: data.draft };
+      }
+      return { kind: "answer", text: "I couldn't generate a support response right now. Please try again." };
+    }
+
+    // School dropdown is intentionally removed because the user is already logged in.
+    // Keep the "School" label in the header using the saved profile instead.
+
+    // No mode buttons; default is Support Assistant for all messages.
 
     // ---- UI Events
     chatLauncher.addEventListener("click", async () => {
+      const saved = getSavedUser();
+      // If not logged in (or school missing), show only the login modal first.
+      if (!saved?.user_id || !(saved?.school_name || "").trim()) {
+        showUserModal();
+        return;
+      }
+
       chatModal.classList.remove("chat-hidden");
       loadChatFromLocalStorage();
 
-      const user = await ensureUser();
-      if (!user) return;
-
-      if (!JSON.parse(localStorage.getItem(LS_CHAT) || "[]").length) {
-        addMessage("bot", "Hi! I'm your MealManage Admin Assistant. I can help you:\n\n1. **Find School IDs** & Contact Principals\n2. **Draft Replies** to support tickets (use the ✨ button)\n3. **Answer FAQs** about the platform");
+      const user = saved;
+      refreshSchoolLabel();
+      ensureHeader();
+      if (!getChatItems().length) {
+        showWelcome(user);
       }
+      scheduleInactivityPrompts();
     });
 
     closeBtn.addEventListener("click", () => {
       chatModal.classList.add("chat-hidden");
+      clearInactivityTimers();
     });
 
     clearBtn.addEventListener("click", () => {
       clearChat();
-      addMessage("bot", "Chat cleared. How can I help?");
+      const user = getSavedUser();
+      if (user) showWelcome(user);
+      scheduleInactivityPrompts();
     });
 
     cancelUserBtn.addEventListener("click", () => {
@@ -357,13 +804,77 @@
       chatModal.classList.add("chat-hidden");
     });
 
+    srCancelBtn.addEventListener("click", () => {
+      hideSupportRequestModal();
+    });
+
+    supportRequestForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const user = currentSupportDraftUser;
+      const draft = currentSupportDraft;
+      if (!user || !draft) return;
+
+      const issue = (srIssue.value || "Other").trim();
+      const status = (srStatus.value || draft.status || "New").trim();
+      const title = (srTitle.value || "").trim();
+      const description = (srDescription.value || "").trim();
+
+      if (!title || !description) {
+        srError.textContent = "Please fill Title and Description.";
+        srError.style.display = "block";
+        return;
+      }
+
+      srSubmitBtn.disabled = true;
+      srSubmitBtn.textContent = "Submitting...";
+      srError.style.display = "none";
+      srError.textContent = "";
+
+      try {
+        const res = await fetch(`${API_BASE}/api/support/requests`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            user_id: user.user_id,
+            name: user.name || "",
+            school_name: user.school_name || "",
+            reporter_email: "",
+            issue,
+            status,
+            title,
+            description,
+            attachment_name: pendingAttachment?.stored_name || "",
+            attachment_original_name: pendingAttachment?.original_name || "",
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Create request failed");
+
+        hideSupportRequestModal();
+        addMessage("bot", `Support request created successfully. Request ID: ${data.id}`);
+        clearPendingAttachment();
+      } catch (err) {
+        srError.textContent = err.message || "Failed to submit request.";
+        srError.style.display = "block";
+      } finally {
+        srSubmitBtn.disabled = false;
+        srSubmitBtn.textContent = "Save";
+      }
+    });
+
     userForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const user_id = userIdInput.value.trim();
       const name = userNameInput.value.trim();
+      const school_name = userSchoolInput.value.trim();
 
       if (!user_id) {
         userError.textContent = "Please enter a User ID.";
+        userError.style.display = "block";
+        return;
+      }
+      if (!school_name) {
+        userError.textContent = "Please enter your School name.";
         userError.style.display = "block";
         return;
       }
@@ -380,10 +891,13 @@
         }
 
         const u = result.user;
-        setSavedUser({ user_id: u.user_id, name: u.name });
+        setSavedUser({ user_id: u.user_id, name: u.name, school_name });
 
         hideUserModal();
-        addMessage("bot", u.existed ? `Welcome back, ${u.name}! 👋` : `Welcome, ${u.name}! 👋`);
+        chatModal.classList.remove("chat-hidden");
+        const fn = firstName(u.name || "");
+        addMessage("bot", u.existed ? `Welcome back, ${fn || u.name}!` : `Welcome, ${fn || u.name}!`);
+        refreshSchoolLabel();
       } catch (err) {
         userError.textContent = err.message || "Failed to save user.";
         userError.style.display = "block";
@@ -391,8 +905,9 @@
     });
 
     async function handleSend() {
-      const text = chatInput.value.trim();
-      if (!text) return;
+      const raw = (chatInput.value || "").trim();
+      const hasAttachment = !!pendingAttachment?.stored_name;
+      if (!raw && !hasAttachment) return;
 
       const user = getSavedUser();
       if (!user) {
@@ -400,12 +915,20 @@
         return;
       }
 
-      addMessage("user", text);
+      const visibleUserText = raw || (pendingAttachment?.original_name ? `Attached: ${pendingAttachment.original_name}` : "Attached a file");
+      addMessage("user", visibleUserText);
       chatInput.value = "";
+      updateSendEnabled();
+      scheduleInactivityPrompts();
 
       try {
-        const reply = await sendToChatApi(user, text);
-        addMessage("bot", reply);
+        const message = raw || "Please review the attached screenshot and help me with the issue.";
+        const res = await sendToSupportAssistApi(user, message);
+        if (res?.kind === "draft" && res.draft) {
+          addSupportDraftMessage(user, res.draft);
+        } else {
+          addMessage("bot", res?.text || "(no reply)");
+        }
       } catch (err) {
         addMessage("bot", "Sorry—backend failed. Check server logs.");
         console.error(err);
@@ -413,8 +936,159 @@
     }
 
     sendBtn.addEventListener("click", handleSend);
+    chatInput.addEventListener("input", updateSendEnabled);
+    chatInput.addEventListener("input", () => {
+      scheduleInactivityPrompts();
+    });
     chatInput.addEventListener("keydown", (e) => {
       if (e.key === "Enter") handleSend();
+    });
+
+    // ---- Attachments (Support requests)
+    attachBtn.addEventListener("click", () => {
+      fileInput.click();
+    });
+
+    // Support Request modal "Choose File" (matches MealManage screen)
+    srChooseFileBtn.addEventListener("click", () => {
+      srFileInput.click();
+    });
+
+    removeAttachmentBtn.addEventListener("click", () => {
+      clearPendingAttachment();
+      srAttachment.textContent = "No file chosen";
+    });
+
+    async function uploadSupportFile(user, file) {
+      const fd = new FormData();
+      fd.append("file", file);
+      const res = await fetch(`${API_BASE}/api/support/attachments`, { method: "POST", body: fd });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || "Upload failed");
+      return data;
+    }
+
+    async function uploadAndAttachFile(file) {
+      const user = getSavedUser();
+      if (!file) return;
+      if (!user) {
+        showUserModal();
+        return;
+      }
+
+      attachBtn.disabled = true;
+      const prevAttachHtml = attachBtn.innerHTML;
+      attachBtn.textContent = "Uploading...";
+
+      try {
+        const data = await uploadSupportFile(user, file);
+        setPendingAttachment({ stored_name: data.stored_name, original_name: data.original_name });
+        srAttachment.textContent = data.original_name || "No file chosen";
+        addMessage("bot", `Attached: ${data.original_name}`);
+        updateSendEnabled();
+      } catch (err) {
+        clearPendingAttachment();
+        srAttachment.textContent = "No file chosen";
+        addMessage("bot", `Upload failed. ${err.message || ""}`.trim());
+        updateSendEnabled();
+      } finally {
+        attachBtn.disabled = false;
+        attachBtn.innerHTML = prevAttachHtml || attachBtnDefaultHtml;
+      }
+    }
+
+    // Paste screenshot directly (Ctrl/Cmd+V) into the chat
+    function handlePaste(e) {
+      const cd = e.clipboardData;
+      if (!cd || !cd.items) return;
+
+      const items = Array.from(cd.items);
+      const imgItem = items.find(it => it.kind === "file" && (it.type || "").startsWith("image/"));
+      if (!imgItem) return;
+
+      const file = imgItem.getAsFile();
+      if (!file) return;
+
+      // Prevent pasting "[object Object]" / empty content into the input
+      e.preventDefault();
+      uploadAndAttachFile(file);
+    }
+
+    chatInput.addEventListener("paste", handlePaste);
+    messagesEl.addEventListener("paste", handlePaste);
+
+    // Drag & drop screenshot/file into the chat
+    function preventDragDefaults(e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+
+    ["dragenter", "dragover", "dragleave", "drop"].forEach(evt => {
+      chatModal.addEventListener(evt, preventDragDefaults);
+    });
+
+    chatModal.addEventListener("drop", (e) => {
+      const dt = e.dataTransfer;
+      const file = dt?.files && dt.files[0];
+      if (!file) return;
+      uploadAndAttachFile(file);
+    });
+
+    fileInput.addEventListener("change", async () => {
+      const user = getSavedUser();
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      if (!user) {
+        showUserModal();
+        return;
+      }
+
+      attachBtn.disabled = true;
+      attachBtn.textContent = "Uploading...";
+
+      try {
+        const data = await uploadSupportFile(user, file);
+
+        setPendingAttachment({ stored_name: data.stored_name, original_name: data.original_name });
+        srAttachment.textContent = data.original_name || "No file chosen";
+        addMessage("bot", `Attached: ${data.original_name}`);
+        updateSendEnabled();
+      } catch (err) {
+        clearPendingAttachment();
+        srAttachment.textContent = "No file chosen";
+        addMessage("bot", `Upload failed. ${err.message || ""}`.trim());
+        updateSendEnabled();
+      } finally {
+        attachBtn.disabled = false;
+        attachBtn.innerHTML = attachBtnDefaultHtml;
+      }
+    });
+
+    srFileInput.addEventListener("change", async () => {
+      const user = getSavedUser();
+      const file = srFileInput.files && srFileInput.files[0];
+      if (!file) return;
+      if (!user) {
+        showUserModal();
+        return;
+      }
+
+      srChooseFileBtn.disabled = true;
+      srChooseFileBtn.textContent = "Uploading...";
+      try {
+        const data = await uploadSupportFile(user, file);
+        setPendingAttachment({ stored_name: data.stored_name, original_name: data.original_name });
+        srAttachment.textContent = data.original_name || "No file chosen";
+        addMessage("bot", `Attached: ${data.original_name}`);
+      } catch (err) {
+        clearPendingAttachment();
+        srAttachment.textContent = "No file chosen";
+        addMessage("bot", `Upload failed. ${err.message || ""}`.trim());
+      } finally {
+        srChooseFileBtn.disabled = false;
+        srChooseFileBtn.textContent = "Choose File";
+        updateSendEnabled();
+      }
     });
   </script>
 </body>
