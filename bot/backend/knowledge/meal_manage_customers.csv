@@ -1,0 +1,257 @@
+id,billing_contact_email,customer_name,email,created_utc,delinquent,plan,status,onboardStarted,onboardStartedDate,onboardCompleted,onboardCompletedDate,account_balance,currency,total_spend,address_line1,address_line2,city,state,country
+cus_Hhz8k42ThdJVQW,kanthravi4tech@gmail.com,"Mea Demo School",kanthravi4tech@gmail.com,2020-07-24,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_I0GcbQZYiJleQ8,ameer@marnysco.com,"Marny's Co",ameer@marnysco.com,2020-09-11,NULL,price_1HRvHXFk5swmLb4n4C1EdzQe,past_due,NULL,NULL,NULL,NULL,0.00,,750.00,NULL,NULL,NULL,NULL,NULL
+cus_I8xDjJDHtLuHeQ,jpitcher@hillelday.org,"Hillel Day School of Metropolitan Detroit",jpitcher@hillelday.org,2020-10-04,NULL,price_1NeSFVFk5swmLb4nKWkMQQ2N,active,NULL,NULL,NULL,NULL,0.00,,2957.98,NULL,NULL,NULL,NULL,NULL
+cus_JC7dsxIUtKzWaW,enquiry@mallorcacatering.co.uk,"Jerry Whitehouse",enquiry@mallorcacatering.co.uk,2021-03-27,NULL,price_1NeSOLFk5swmLb4nP8wDr5Qn,past_due,NULL,NULL,NULL,NULL,0.00,,2650.00,NULL,NULL,NULL,NULL,NULL
+cus_JC84vpMHVMR3WJ,jdesrosiers@holyfamilycatholicschool.com,"Holy Family Catholic School",jdesrosiers@holyfamilycatholicschool.com,2021-03-27,NULL,,,NULL,NULL,NULL,NULL,0.00,,37.50,NULL,NULL,NULL,NULL,NULL
+cus_K5g6mqbhSj8pqt,lwalters@falmouthacademy.org,"Falmouth Academy",lwalters@falmouthacademy.org,2021-08-23,NULL,price_1JRUliFk5swmLb4nU7JGI5lO,active,NULL,NULL,NULL,NULL,0.00,,2250.00,NULL,NULL,NULL,NULL,NULL
+cus_K5hjJoDPoBCuew,sryan@setoncatholic.org,"SETON CATHOLIC PREPARATORY",sryan@setoncatholic.org,2021-08-23,NULL,price_1Lkh3MFk5swmLb4nW95tjM1J,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_K5iBOGmy5ZzQEJ,ndaniel@logosclassicalacademy.org,"LOGOS CLASSICAL ACADEMY",ndaniel@logosclassicalacademy.org,2021-08-23,NULL,price_1JRUliFk5swmLb4nU7JGI5lO,past_due,NULL,NULL,NULL,NULL,0.00,,1275.00,NULL,NULL,NULL,NULL,NULL
+cus_K5iZgyzPcuI1od,marlon@food4lifecaterer.com,"FOOD 4 LIFE",marlon@food4lifecaterer.com,2021-08-23,NULL,price_1Kju9zFk5swmLb4n5YcumSeB,active,NULL,NULL,NULL,NULL,0.00,,6545.00,NULL,NULL,NULL,NULL,NULL
+cus_KIn2BqaBRkZKf2,orangeyouhappycatering@gmail.com,"Orange You Happy Catering",orangeyouhappycatering@gmail.com,2021-09-27,NULL,price_1JRUliFk5swmLb4nU7JGI5lO,active,NULL,NULL,NULL,NULL,0.00,,1950.00,NULL,NULL,NULL,NULL,NULL
+cus_KInOUMc10UZbk6,officemanager@liveoakcharter.org,"Live Oak Charter School",officemanager@liveoakcharter.org,2021-09-27,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_KJ9v4DFVRrgawS,helen.lee@icsptk.org,"International Christian School Pyeongtaek",helen.lee@icsptk.org,2021-09-28,NULL,price_1NeSekFk5swmLb4n2jyIxWP8,active,NULL,NULL,NULL,NULL,0.00,,1925.76,NULL,NULL,NULL,NULL,NULL
+cus_KJA8QM4elVygTd,juliegrosser@rrca-tx.org,"Round Rock Christian Academy",juliegrosser@rrca-tx.org,2021-09-28,NULL,price_1HRvHXFk5swmLb4n4C1EdzQe,active,NULL,NULL,NULL,NULL,0.00,,337.50,NULL,NULL,NULL,NULL,NULL
+cus_KJAD5jd9YmMoEi,Epoleon@le3-inc.org,"LE3 INC",Epoleon@le3-inc.org,2021-09-28,NULL,price_1JRUliFk5swmLb4nU7JGI5lO,active,NULL,NULL,NULL,NULL,0.00,,4500.00,NULL,NULL,NULL,NULL,NULL
+cus_KJAdcVFxlr0dBb,nschulmeister@stpaulsfranklin.org,"St. Paul's Lutheran School",nschulmeister@stpaulsfranklin.org,2021-09-28,NULL,price_1JRUliFk5swmLb4nU7JGI5lO,past_due,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_KJAj7bY3j7TMYh,katrinwyatt@gmail.com,"Sunflower Lunches",katrinwyatt@gmail.com,2021-09-28,NULL,,,NULL,NULL,NULL,NULL,0.00,,487.50,NULL,NULL,NULL,NULL,NULL
+cus_KJAKFi2OpGBfAH,alexis@thegatheringplacek12.org,"The Gathering Place",alexis@thegatheringplacek12.org,2021-09-28,NULL,price_1HRvHXFk5swmLb4n4C1EdzQe,past_due,NULL,NULL,NULL,NULL,0.00,,337.50,NULL,NULL,NULL,NULL,NULL
+cus_KJAOabo6SoCEzS,kesparza@chimecharter.com,"CHIME Charter School",kesparza@chimecharter.com,2021-09-28,NULL,price_1Lkh3MFk5swmLb4nW95tjM1J,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_KJAqnmPXQylyZS,michael.aguirre@basised.com,"BASIS San Antonio Northeast",michael.aguirre@basised.com,2021-09-28,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_KJATYSkGkSs5vj,lunch@holytrinityssp.org,"Holy Trinity Catholic School",lunch@holytrinityssp.org,2021-09-28,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_KJAZIlyxvmqDof,aquaintance@clawarriors.com,"Christian Life Academy",aquaintance@clawarriors.com,2021-09-28,NULL,price_1JRUliFk5swmLb4nU7JGI5lO,active,NULL,NULL,NULL,NULL,0.00,,900.00,NULL,NULL,NULL,NULL,NULL
+cus_KjddODnPB7mJ2W,bames@rtnj.com,"Randolph Township Board of Education",bames@rtnj.com,2021-12-07,NULL,,,NULL,NULL,NULL,NULL,0.00,,3838.50,NULL,NULL,NULL,NULL,NULL
+cus_KKK0KpHGAGsxSC,sara@boucherie-nola.com,"Boucherie New Orleans",sara@boucherie-nola.com,2021-10-01,NULL,price_1JRUliFk5swmLb4nU7JGI5lO,past_due,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_KKK5aqWQVHg4h1,reilly@stbarnabasparish.org,"St. Barnabas School",reilly@stbarnabasparish.org,2021-10-01,NULL,price_1JRUliFk5swmLb4nU7JGI5lO,active,NULL,NULL,NULL,NULL,0.00,,450.00,NULL,NULL,NULL,NULL,NULL
+cus_KKK99X1o16Gz5K,natalie@tworiverscommunityschool.net,"Two Rivers Community School",natalie@tworiverscommunityschool.net,2021-10-01,NULL,price_1JRUliFk5swmLb4nU7JGI5lO,active,NULL,NULL,NULL,NULL,0.00,,2100.00,NULL,NULL,NULL,NULL,NULL
+cus_KKKDxuLvbEcQpu,spoist@stck8school.org,"St. Teresa of Calcutta Catholic School",spoist@stck8school.org,2021-10-01,NULL,price_1JRUliFk5swmLb4nU7JGI5lO,active,NULL,NULL,NULL,NULL,0.00,,975.00,NULL,NULL,NULL,NULL,NULL
+cus_KKKMredDFqXc5T,rosie@orderheirloom.com,"PuffNStuff Catering",rosie@orderheirloom.com,2021-10-01,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_KwMgOwpDrOVu4a,bookkeeper@providence-christian.org,"Providence Christian School",bookkeeper@providence-christian.org,2022-01-10,NULL,price_1JRUliFk5swmLb4nU7JGI5lO,past_due,NULL,NULL,NULL,NULL,0.00,,1612.50,NULL,NULL,NULL,NULL,NULL
+cus_KwMU1K9fLUWDru,rauldevie@gmail.com,"Cafe De Vie - The French American school of Rhode Island",rauldevie@gmail.com,2022-01-10,NULL,price_1JRUliFk5swmLb4nU7JGI5lO,active,NULL,NULL,NULL,NULL,0.00,,2100.00,NULL,NULL,NULL,NULL,NULL
+cus_KwNdybPmo3Y2Lv,ellenb@triunitychristian.org,"Tri-unity Christian School",ellenb@triunitychristian.org,2022-01-10,NULL,price_1JRUliFk5swmLb4nU7JGI5lO,past_due,NULL,NULL,NULL,NULL,0.00,,1575.00,NULL,NULL,NULL,NULL,NULL
+cus_KwOANKvwzNa3XR,dbybee@vbcrr.org,"Victory Christian Academy",dbybee@vbcrr.org,2022-01-10,NULL,,,NULL,NULL,NULL,NULL,0.00,,187.50,NULL,NULL,NULL,NULL,NULL
+cus_KwOlUlQ5wGX9SD,business@mnwaldorf.org,"Minnesota Waldorf School",business@mnwaldorf.org,2022-01-10,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_LDc6ywPP5Lf8sQ,lpark@yhale.org,"Yi Hwang Academy of Language Excellence",lpark@yhale.org,2022-02-25,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_LDcCAf5jkKXBwP,fasrilunch@gmail.com,"The French American school of Rhode Island",fasrilunch@gmail.com,2022-02-25,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_Lna3bcXiyfRsTr,info@eatingklean.com,"Eating Klean",info@eatingklean.com,2022-06-01,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_LnaOyg7zChXZNU,cchinworth@ovcacademy.com,"Ocean View Christian Academy",cchinworth@ovcacademy.com,2022-06-01,NULL,price_1JRUliFk5swmLb4nU7JGI5lO,past_due,NULL,NULL,NULL,NULL,0.00,,1386.27,NULL,NULL,NULL,NULL,NULL
+cus_LnaUKgvsWmXRXX,hemmert@bbns.org,"Buckingham, Browne & Nichols School",hemmert@bbns.org,2022-06-01,NULL,price_1NeSOLFk5swmLb4nP8wDr5Qn,past_due,NULL,NULL,NULL,NULL,0.00,,1200.00,NULL,NULL,NULL,NULL,NULL
+cus_LnbKX0YahJQQDW,christie.sullivan@sanjoseschools.org,"San Jose Schools",christie.sullivan@sanjoseschools.org,2022-06-01,NULL,,,NULL,NULL,NULL,NULL,0.00,,337.50,NULL,NULL,NULL,NULL,NULL
+cus_LnbunYgrfvR9AD,somnang322@gmail.com,"SOM-Thing Special Catering",somnang322@gmail.com,2022-06-01,NULL,price_1JRUliFk5swmLb4nU7JGI5lO,active,NULL,NULL,NULL,NULL,0.00,,1273.77,NULL,NULL,NULL,NULL,NULL
+cus_LnCdudGpqk9lic,mlrainkids@aol.com,"Rainbow Academy",mlrainkids@aol.com,2022-05-31,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_Lnco6eZ7Hk4JLz,alexa@detroitachievement.org,"Detroit Achievement Academy",alexa@detroitachievement.org,2022-06-02,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_LnCskAEQWldFHX,brenda.joycatering@gmail.com,"Joy Catering",brenda.joycatering@gmail.com,2022-05-31,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_Lnd3clZW9PGbqY,achanson@madisoncountryday.org,"Madison Country Day School",achanson@madisoncountryday.org,2022-06-02,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_LQldeizutk4kQ0,chefnanz@gmail.com,"Institute of Culinary Management",chefnanz@gmail.com,2022-04-01,NULL,price_1Kju9zFk5swmLb4n5YcumSeB,past_due,NULL,NULL,NULL,NULL,0.00,,2730.00,NULL,NULL,NULL,NULL,NULL
+cus_LQltmxbq3TXYzM,kgervais@timiskamingchildcare.ca,"Centre pour enfants - Cuisine ESCSM",kgervais@timiskamingchildcare.ca,2022-04-01,NULL,price_1JRUliFk5swmLb4nU7JGI5lO,active,NULL,NULL,NULL,NULL,0.00,,1912.50,NULL,NULL,NULL,NULL,NULL
+cus_LQm3ycnH0PMCqJ,support@supernaturaleats.com,"Ascent Classical Academy",support@supernaturaleats.com,2022-04-02,NULL,price_1JRUliFk5swmLb4nU7JGI5lO,active,NULL,NULL,NULL,NULL,0.00,,1500.00,NULL,NULL,NULL,NULL,NULL
+cus_LQmFZYB95VEMyK,chefcandice@baileesplate.com,"Bailee & Bella Foods LLC",chefcandice@baileesplate.com,2022-04-02,NULL,price_1KjuhfFk5swmLb4nsUGg7bCq,active,NULL,NULL,NULL,NULL,0.00,,5212.49,NULL,NULL,NULL,NULL,NULL
+cus_LQmMN3cbcFJTIS,sue@genevaschooloc.org,"The Geneva School",sue@genevaschooloc.org,2022-04-02,NULL,price_1Neg3UFk5swmLb4nhJdeClK2,active,NULL,NULL,NULL,NULL,0.00,,1000.00,NULL,NULL,NULL,NULL,NULL
+cus_LykxjIyZuuVSer,secretary@learningtreeschool.org,"Learning Tree Elementary School",secretary@learningtreeschool.org,2022-07-01,NULL,price_1JRUliFk5swmLb4nU7JGI5lO,active,NULL,NULL,NULL,NULL,0.00,,1462.50,NULL,NULL,NULL,NULL,NULL
+cus_LymSe9aHZsTRra,nkubic@csyonline.com,"Christian School of York",nkubic@csyonline.com,2022-07-01,NULL,price_1JRUliFk5swmLb4nU7JGI5lO,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_MASa9Ok6OhmVft,audrea.yabo-ramirez@sfxphx.org,"St. Francis Xavier",audrea.yabo-ramirez@sfxphx.org,2022-08-01,NULL,price_1Lkh3MFk5swmLb4nW95tjM1J,past_due,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_MASCAyB3PAnZR2,krystasfresh@gmail.com,"Krysta's Fresh",krystasfresh@gmail.com,2022-08-01,NULL,price_1LS7MPFk5swmLb4nbCFK1aUi,active,NULL,NULL,NULL,NULL,0.00,,3698.64,NULL,NULL,NULL,NULL,NULL
+cus_Mdg7hLkv6Bl9Ub,lashmore@deltacs.org,"Delta Charter School",lashmore@deltacs.org,2022-10-18,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_MdgIYocauKcc9R,kvu@nativityschool.org,"NATIVITY CATHOLIC SCHOOL",kvu@nativityschool.org,2022-10-18,NULL,price_1Lkfj1Fk5swmLb4n2wiKVa6W,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_MdgWpBX0jtf6Tt,vbruske@sacredheartpolonia.com,"Sacred Heart Catholic School",vbruske@sacredheartpolonia.com,2022-10-18,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_MdkfzIXucrECIs,igarcia@palomaesd.org,"Paloma Elementary School",igarcia@palomaesd.org,2022-10-19,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_MdkkKzdU8ubkPk,valvarez@montecitou.org,"Montecito Union School District",valvarez@montecitou.org,2022-10-19,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_Mdl4rCFxVEzGyU,joshua@leemontessori.org,"Lee Montessori Public Charter Schools",joshua@leemontessori.org,2022-10-19,NULL,price_1Lkfj1Fk5swmLb4n2wiKVa6W,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_MdlBeXIvci2wtD,bhamealmanage@gmail.com,"Beacon Hill Classical Academy",bhamealmanage@gmail.com,2022-10-19,NULL,price_1Nei76Fk5swmLb4nYcmBGbuA,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_Mdldzr5DN1AsQE,HWalker@laadventistacadamy.com,"Los Angeles Adventist Academy",HWalker@laadventistacadamy.com,2022-10-19,NULL,price_1Lkfj1Fk5swmLb4n2wiKVa6W,past_due,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_MdlHyFNGYkweTq,chloe@aceacademysf.org,"Accurate and Conscious Education Academy",chloe@aceacademysf.org,2022-10-19,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_Mdli4mmmTbk6Xv,ducacj@yahoo.com,"Trinity Lutheran School",ducacj@yahoo.com,2022-10-19,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_MdlmaUjMCD2quM,ehren@maedge.com,"Acton Academy Placer - Roseville Campus",ehren@maedge.com,2022-10-19,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_MdlsxTBAaA7BFF,sinaif26@gmail.com,"LA Kosher Grill - Cheder Menachem",sinaif26@gmail.com,2022-10-19,NULL,price_1Lkh3MFk5swmLb4nW95tjM1J,past_due,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_MdlTT1EnKjBFue,pro.crusaders@gmail.com,"Azle Christian School",pro.crusaders@gmail.com,2022-10-19,NULL,price_1Lkfj1Fk5swmLb4n2wiKVa6W,past_due,NULL,NULL,NULL,NULL,0.00,,840.25,NULL,NULL,NULL,NULL,NULL
+cus_MdlZyWPgm3IQnI,emaine@calvalryeagles.org,"Calvary Christian Schools",emaine@calvalryeagles.org,2022-10-19,NULL,price_1Lkfj1Fk5swmLb4n2wiKVa6W,past_due,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_MdysZB4ZCc9wsf,gramos@azcharter.com,"AZ Charter Academy",gramos@azcharter.com,2022-10-19,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_MdyXucAEiA1J1Q,rparker@bighorn1.com,"Big Horn County School District",rparker@bighorn1.com,2022-10-19,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_MG54TPwRKav82H,office@machanemiami.org,"Machane Miami",office@machanemiami.org,2022-08-16,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_MTcn8wf74yyEvH,kathy.wiseman@stmmschool.com,"St. Mary Magdalen Catholic School",kathy.wiseman@stmmschool.com,2022-09-22,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_MTd5U60lda7fhP,accountspayable@changinglives.org,"Valeo Academy",accountspayable@changinglives.org,2022-09-22,NULL,price_1Lkfj1Fk5swmLb4n2wiKVa6W,active,NULL,NULL,NULL,NULL,0.00,,1261.31,NULL,NULL,NULL,NULL,NULL
+cus_MTdDVgvW9Y8Hol,ctopham@sebastopolcharter.org,"Sebastopol Independent Charter School",ctopham@sebastopolcharter.org,2022-09-22,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_MTdoF45YQRAZ2Z,m.prada@ast.ma,"American School of Tangier",m.prada@ast.ma,2022-09-22,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,660.00,NULL,NULL,NULL,NULL,NULL
+cus_MTdVbprckCtlwA,finance@stmichaelworthington.org,"St Michael School",finance@stmichaelworthington.org,2022-09-22,NULL,price_1JRUliFk5swmLb4nU7JGI5lO,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_MTe3twcw98KK0Q,info@boucherie-nola.com,"Stuart Hall - Boucherie",info@boucherie-nola.com,2022-09-22,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_MTeD5Ea2EIMy1w,m.mandy.mildon@pccs.k12.id.us,"Pocatello Community Charter School",m.mandy.mildon@pccs.k12.id.us,2022-09-22,NULL,price_1Lkfj1Fk5swmLb4n2wiKVa6W,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_MTeKeqssu7ekRR,Adimarco@amsacs.org,"Advanced Math and Science Academy Charter School",Adimarco@amsacs.org,2022-09-22,NULL,price_1Lkh3MFk5swmLb4nW95tjM1J,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_MTeT49jZWJ8WUg,Robyn@popdigitalmarketing.com,"Hillel Torah Day School",Robyn@popdigitalmarketing.com,2022-09-22,NULL,price_1Lkfj1Fk5swmLb4n2wiKVa6W,past_due,NULL,NULL,NULL,NULL,0.00,,459.00,NULL,NULL,NULL,NULL,NULL
+cus_N7xA3HAvuTBhlM,office@livingstonchristianschools.org,"Livingston Christian School",office@livingstonchristianschools.org,2023-01-07,NULL,price_1Nei76Fk5swmLb4nYcmBGbuA,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_NGCbbtOJ1l8WdO,Natalie@2suns.com,"The Academy at Ocean Reef",Natalie@2suns.com,2023-01-29,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_NGHe2pQ7O7zb5f,shubbardfcs@gmail.com,"Fresh Catering Solutions",shubbardfcs@gmail.com,2023-01-30,NULL,price_1Lkfj1Fk5swmLb4n2wiKVa6W,active,NULL,NULL,NULL,NULL,0.00,,2754.00,NULL,NULL,NULL,NULL,NULL
+cus_NGHNrXePF8tbNg,stjohnhotlunch@gmail.com,"St. John Lutheran School",stjohnhotlunch@gmail.com,2023-01-30,NULL,price_1Lkfj1Fk5swmLb4n2wiKVa6W,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_NoGplb2SJJWZwQ,ITSupport@saintjamesepiscopalschool.org,"Saint James' Episcopal School",ITSupport@saintjamesepiscopalschool.org,2023-04-30,NULL,price_1Lkfj1Fk5swmLb4n2wiKVa6W,active,NULL,NULL,NULL,NULL,0.00,,459.00,NULL,NULL,NULL,NULL,NULL
+cus_NoGzaaNIgAwrH7,director@coburgcharter.org,"Coburg Community Charter School",director@coburgcharter.org,2023-04-30,NULL,price_1Lkh3MFk5swmLb4nW95tjM1J,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_NoH8fzrzZtg83z,accounting@trinityschoolokc.org,"Trinity School Inc",accounting@trinityschoolokc.org,2023-04-30,NULL,price_1Lkh3MFk5swmLb4nW95tjM1J,past_due,NULL,NULL,NULL,NULL,0.00,,250.00,NULL,NULL,NULL,NULL,NULL
+cus_NT52pmw5LZhNhV,crystal@ridgechristian.info,"Ridge Christian Academy",crystal@ridgechristian.info,2023-03-05,NULL,price_1Lkh3MFk5swmLb4nW95tjM1J,past_due,NULL,NULL,NULL,NULL,0.00,,561.00,NULL,NULL,NULL,NULL,NULL
+cus_NT5PcToHVEzeuJ,phcabusinessoffice@plazaheightsacademy.com,"Plaza Heights Christian Academy",phcabusinessoffice@plazaheightsacademy.com,2023-03-05,NULL,price_1Lkfj1Fk5swmLb4n2wiKVa6W,active,NULL,NULL,NULL,NULL,0.00,,612.42,NULL,NULL,NULL,NULL,NULL
+cus_OBy49m0hCrDWVk,mwharton@sisuhsd.net,"Siskiyou Union High School District",mwharton@sisuhsd.net,2023-07-02,NULL,price_1Lkh3MFk5swmLb4nW95tjM1J,past_due,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_OCKiSvvAcfITJc,joen@kevgroup.com,"KEV Group",joen@kevgroup.com,2023-07-03,NULL,,,NULL,NULL,NULL,NULL,0.00,,13903.55,NULL,NULL,NULL,NULL,NULL
+cus_OFoBgEKOf5fJgB,caguilar@simonjude.org,"SS. Simon and Jude Cathedral School",caguilar@simonjude.org,2023-07-13,NULL,price_1Lkh3MFk5swmLb4nW95tjM1J,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_OjikfpZ4JeZYQx,alarqampto@gmail.com,"Al-Arqam Islamic School",alarqampto@gmail.com,2023-10-01,NULL,price_1JRUliFk5swmLb4nU7JGI5lO,active,NULL,NULL,NULL,NULL,0.00,,900.00,NULL,NULL,NULL,NULL,NULL
+cus_Ojj9fm9fMDz0HJ,robert.deanwillis@gmail.com,"Lakeside International School",robert.deanwillis@gmail.com,2023-10-01,NULL,price_1Lkh3MFk5swmLb4nW95tjM1J,past_due,NULL,NULL,NULL,NULL,0.00,,465.97,NULL,NULL,NULL,NULL,NULL
+cus_OjjSPH2VGiWhQL,paige.keyes@carterchristianacademy.org,"Carter Christian Academy",paige.keyes@carterchristianacademy.org,2023-10-01,NULL,price_1Lkh3MFk5swmLb4nW95tjM1J,past_due,NULL,NULL,NULL,NULL,0.00,,980.98,NULL,NULL,NULL,NULL,NULL
+cus_OjxsUX8RZdd8Ag,amergens@bgcalaska.org,"Boys and Girls Clubs of Alaska",amergens@bgcalaska.org,2023-10-01,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_Ojyj1iJjutoMgZ,wkunz@tkcs.org,"The King's Christian School",wkunz@tkcs.org,2023-10-01,NULL,price_1Lkh3MFk5swmLb4nW95tjM1J,past_due,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_OjyzVDuBzolaSj,fingargiola@rootedschool.org,"Rooted School -New Orleans",fingargiola@rootedschool.org,2023-10-01,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_OjzD9IGX4Cl9Vs,raza@absoluteconcepts.ae,"Absolute Concepts - Good Eats",raza@absoluteconcepts.ae,2023-10-01,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_OjzQQVTLdrUejp,kimr@ncalions.org,"New Covenant Academy",kimr@ncalions.org,2023-10-01,NULL,price_1Nei76Fk5swmLb4nYcmBGbuA,active,NULL,NULL,NULL,NULL,0.00,,1330.00,NULL,NULL,NULL,NULL,NULL
+cus_Ok1NtLeaaypnQm,kristi@akcs.org,"Alice King Community School",kristi@akcs.org,2023-10-01,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_Ok1z5gpSpnbep2,jjordan@ccirish.org,"Catholic Central School",jjordan@ccirish.org,2023-10-01,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_Ok2I6TTDM6frHx,wendy.burrup@academycharter.net,"The Academy Public Charter Schools",wendy.burrup@academycharter.net,2023-10-01,NULL,price_1NwYKZFk5swmLb4nB3rSlmXQ,active,NULL,NULL,NULL,NULL,0.00,,2393.93,NULL,NULL,NULL,NULL,NULL
+cus_Ok30kqO3T9gsEf,jweitzman@alphasb.org,"Alpha Resource Center",jweitzman@alphasb.org,2023-10-01,NULL,price_1Lkh3MFk5swmLb4nW95tjM1J,active,NULL,NULL,NULL,NULL,0.00,,561.00,NULL,NULL,NULL,NULL,NULL
+cus_ONECi9pOWrkec3,truefood1986@gmail.com,"Tender Years Inc",truefood1986@gmail.com,2023-08-02,NULL,price_1NcYKSFk5swmLb4nGlMarBHp,active,NULL,NULL,NULL,NULL,0.00,,5184.00,NULL,NULL,NULL,NULL,NULL
+cus_OPMgzZPxRU3Ed7,sroop@merrittclubs.com,"Merritt Clubs",sroop@merrittclubs.com,2023-08-07,NULL,price_1NcY0yFk5swmLb4nk2tyTiA0,active,NULL,NULL,NULL,NULL,0.00,,500.00,NULL,NULL,NULL,NULL,NULL
+cus_OPMVgjgIzBRK7l,rmaguire@91pcs.com,"91st Psalm Christian School",rmaguire@91pcs.com,2023-08-07,NULL,price_1Lkh3MFk5swmLb4nW95tjM1J,past_due,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_OPMz8jqMgeds8t,hziemer@evansvilledayschool.org,"Evansville Day School",hziemer@evansvilledayschool.org,2023-08-07,NULL,price_1Lkh3MFk5swmLb4nW95tjM1J,active,NULL,NULL,NULL,NULL,0.00,,980.98,NULL,NULL,NULL,NULL,NULL
+cus_OPOtrcrJeZXJsI,troark@rebeccasculinarygroup.com,"Rebecca's Culinary Group",troark@rebeccasculinarygroup.com,2023-08-07,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,past_due,NULL,NULL,NULL,NULL,0.00,,5920.13,NULL,NULL,NULL,NULL,NULL
+cus_ORe0KP3qLyMmES,d.intemann@ccachargers.com,"Carolina Christian Academy",d.intemann@ccachargers.com,2023-08-13,NULL,price_1Lkh3MFk5swmLb4nW95tjM1J,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_OWcxLvVJX6Nvf9,staplesk@mystals.org,"St. Alphonsus Catholic School",staplesk@mystals.org,2023-08-27,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,past_due,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_OWd92zhZ9dXxIQ,jcarreno@summitacademy.org,"Summit Academy Charter School",jcarreno@summitacademy.org,2023-08-27,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_OWdwy6WsNMRmts,jclark@aerostem.org,"AeroSTEM Academy",jclark@aerostem.org,2023-08-27,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_OWeAgJK5OhaMsC,mstrom@montessoritoledo.org,"West Side Montessori",mstrom@montessoritoledo.org,2023-08-27,NULL,price_1Lkh3MFk5swmLb4nW95tjM1J,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_OWeRImYTDqNOaj,brandan.heinze@immanuelmankato.org,"Immanuel Lutheran School",brandan.heinze@immanuelmankato.org,2023-08-27,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,1570.00,NULL,NULL,NULL,NULL,NULL
+cus_OWeY1vr8Muz2S8,kaycee.hendrix@leforsisd.net,"Lefors ISD",kaycee.hendrix@leforsisd.net,2023-08-27,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,660.00,NULL,NULL,NULL,NULL,NULL
+cus_OWf4zU1fq4DAPC,finance@greenvillechristian.org,"Greenville Christian School",finance@greenvillechristian.org,2023-08-27,NULL,,,NULL,NULL,NULL,NULL,0.00,,580.00,NULL,NULL,NULL,NULL,NULL
+cus_OWfpP9Ot6FWDFs,Tony@Noterestaurants.com,"Fat Tony’s Deli and Pizzeria",Tony@Noterestaurants.com,2023-08-27,NULL,price_1NjcZTFk5swmLb4n51recoLT,past_due,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_OWfXKIyTympZQu,meghancostanzo@rcs.edu,"Redwood Christian School",meghancostanzo@rcs.edu,2023-08-27,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,2118.20,NULL,NULL,NULL,NULL,NULL
+cus_OWr0Ta0SsBtjiS,gary.davis@crlaca.org,"California Republic Leadership Academy",gary.davis@crlaca.org,2023-08-27,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_OWrhMUGxXiCkMz,arettig@ccscanton.org,"Community Christian School",arettig@ccscanton.org,2023-08-27,NULL,price_1Lkh3MFk5swmLb4nW95tjM1J,past_due,NULL,NULL,NULL,NULL,0.00,,669.98,NULL,NULL,NULL,NULL,NULL
+cus_OWrTq39MbdU1Hj,adams@trinitycollegiate.org,"Trinity Collegiate School",adams@trinitycollegiate.org,2023-08-27,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_OWs8blMgQXER60,cwilliams@charter1foods.com,"Charter 1 Foods",cwilliams@charter1foods.com,2023-08-27,NULL,price_1Lkh3MFk5swmLb4nW95tjM1J,past_due,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_OWsL02H2pp7jdZ,scoshatt@choctawnation.com,"Jones Academy",scoshatt@choctawnation.com,2023-08-27,NULL,price_1Lkh3MFk5swmLb4nW95tjM1J,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_OWWoEBCMagCnjo,rebecca.grim@yahoo.com,"Black Mountain Science Academy",rebecca.grim@yahoo.com,2023-08-26,NULL,price_1Lkh3MFk5swmLb4nW95tjM1J,active,NULL,NULL,NULL,NULL,0.00,,1122.00,NULL,NULL,NULL,NULL,NULL
+cus_OWYbmxnzOKhumv,cschafer@pca.net,"Pittsburgh Christian Academy",cschafer@pca.net,2023-08-26,NULL,price_1Lkh3MFk5swmLb4nW95tjM1J,past_due,NULL,NULL,NULL,NULL,0.00,,811.00,NULL,NULL,NULL,NULL,NULL
+cus_OWYrHfHLwyOEqP,rsatira@mygwcs.com,"Greater Works Christian School",rsatira@mygwcs.com,2023-08-26,NULL,price_1Lkh3MFk5swmLb4nW95tjM1J,active,NULL,NULL,NULL,NULL,0.00,,1372.00,NULL,NULL,NULL,NULL,NULL
+cus_OWYRsDGLCldYAT,studentaccounts@cpchristian.org,"College Park Christian Academy",studentaccounts@cpchristian.org,2023-08-26,NULL,price_1Lkh3MFk5swmLb4nW95tjM1J,active,NULL,NULL,NULL,NULL,0.00,,561.00,NULL,NULL,NULL,NULL,NULL
+cus_OWZO05RLPonlMl,jcarnazzo@washingtonusd.org,"Washington Union School District",jcarnazzo@washingtonusd.org,2023-08-26,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,past_due,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_P8LYKZrMj2767P,lalex@vysehrad.k12.tx.us,"Vysehrad Independent School District",lalex@vysehrad.k12.tx.us,2023-12-05,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_PRRiynaUfDWrfD,rabbinewman@hacds.org,"Hebrew Academy Community Day School",rabbinewman@hacds.org,2024-01-25,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,2015.63,NULL,NULL,NULL,NULL,NULL
+cus_PSDqZv8rAcTPvt,phillip.hutton@genuinefoods.com,"Genuine Foods",phillip.hutton@genuinefoods.com,2024-01-27,NULL,price_1Lkh3MFk5swmLb4nW95tjM1J,past_due,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_PtwiCoiOSp8d30,lhewlett@topockschool.com,"Topock Elementary School",lhewlett@topockschool.com,2024-04-10,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_Q1Raup4c9MGLxN,bethdillenbeck@gmail.com,"Darling Delivery",bethdillenbeck@gmail.com,2024-04-30,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,past_due,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_QkWJFS9Mvyc0nJ,payables@tesd17.org,"Tolleson Elementary School District #17",payables@tesd17.org,2024-08-29,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_QltimLt1dfnNt6,jeremy.buschman@visitheritage.com,"Heritage Christian School",jeremy.buschman@visitheritage.com,2024-09-01,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,910.00,NULL,NULL,NULL,NULL,NULL
+cus_Qltt8rFaQ1xDLm,kpenner@jupiterchristian.org,"Jupiter Christian School",kpenner@jupiterchristian.org,2024-09-01,NULL,price_1PuM8jFk5swmLb4n7BXT6LU5,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_Qlu5oznz9WzId5,cwebber@southfieldchristian.org,"Southfield Christian School",cwebber@southfieldchristian.org,2024-09-01,NULL,price_1PuMM0Fk5swmLb4nh3FwJrRC,past_due,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_QluKRqQiYQslFN,alhartwell@stmichaelmuncie.org,"St Michael Catholic School",alhartwell@stmichaelmuncie.org,2024-09-01,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_Qlulra8GEAvNio,mmattis@nlake.k12.or.us,"North Lake School District 14",mmattis@nlake.k12.or.us,2024-09-01,NULL,price_1NwYKZFk5swmLb4nB3rSlmXQ,past_due,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_QluQkmdhi2fHNo,aupchurch@rivermill-academy.org,"River Mill Academy",aupchurch@rivermill-academy.org,2024-09-01,NULL,price_1PuMdhFk5swmLb4nUFIMSlYO,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_QluzWgV20y3B4r,Dalvarez@ambercharter.org,"Amber Charter Schools",Dalvarez@ambercharter.org,2024-09-01,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,455.00,NULL,NULL,NULL,NULL,NULL
+cus_QlvkBWhxlk7xuX,mastermindsacademy@yahoo.com,"Master Minds Academy",mastermindsacademy@yahoo.com,2024-09-02,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,1350.00,NULL,NULL,NULL,NULL,NULL
+cus_QlvOpnEPGll0f2,crydermana@hollyacademy.org,"Holly Academy",crydermana@hollyacademy.org,2024-09-01,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,660.00,NULL,NULL,NULL,NULL,NULL
+cus_QlvZLWeYfmWtPU,denisse@kitchentogocatering.com,"Kitchen To Go, Inc.",denisse@kitchentogocatering.com,2024-09-02,NULL,price_1PuMdhFk5swmLb4nUFIMSlYO,active,NULL,NULL,NULL,NULL,0.00,,1870.00,NULL,NULL,NULL,NULL,NULL
+cus_Qlw0JGmW56EuqQ,pbaldes@northgreene.com,"North Greene Unit District #3",pbaldes@northgreene.com,2024-09-02,NULL,price_1PuMM0Fk5swmLb4nh3FwJrRC,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_QlwdSEMPUkcla2,amber.mccreery@go2ccs.org,"Calvary Christian School",amber.mccreery@go2ccs.org,2024-09-02,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,2085.00,NULL,NULL,NULL,NULL,NULL
+cus_QlwE8Y34Hw22Fy,kreiner@sfxcs-pa.org,"St Francis Xavier Catholic School",kreiner@sfxcs-pa.org,2024-09-02,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_QlwMlGzXav40Gd,clarson@highislandisd.com,"High Island ISD",clarson@highislandisd.com,2024-09-02,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_QlwyvmfjoykmNT,brittany.lovato@explore.academy,"Explore Academy – Peoria, AZ",brittany.lovato@explore.academy,2024-09-02,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,910.00,NULL,NULL,NULL,NULL,NULL
+cus_Qlxmu4X0AAnCAg,godesky@comcast.net,"Cafeterias Inc",godesky@comcast.net,2024-09-02,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,past_due,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_Qly8Hb7Gw2FC49,gracemontessoriacademy@gmail.com,"Grace Montessori Academy",gracemontessoriacademy@gmail.com,2024-09-02,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,660.00,NULL,NULL,NULL,NULL,NULL
+cus_QlyfZyoPr4cXSv,btraum@woodlandstarschool.org,"Woodland Star Charter School",btraum@woodlandstarschool.org,2024-09-02,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_QlyYy6Qk2ZZW6i,anna.koo@life.edu.kh,"Life International School",anna.koo@life.edu.kh,2024-09-02,NULL,price_1NwYKZFk5swmLb4nB3rSlmXQ,active,NULL,NULL,NULL,NULL,0.00,,1030.00,NULL,NULL,NULL,NULL,NULL
+cus_QlzIlu5APipKm9,awinn@ignitehm.org,"Ignite Homeschool Ministries",awinn@ignitehm.org,2024-09-02,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,910.00,NULL,NULL,NULL,NULL,NULL
+cus_RJyma1j9LeX3JX,mhightower@brookelandisd.net,"Brookeland Independent School District",mhightower@brookelandisd.net,2024-12-01,NULL,price_1PuMM0Fk5swmLb4nh3FwJrRC,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_RVC0EmGKZ7iIWe,mcaezza@syrdiocese.org,"Holy Family School",mcaezza@syrdiocese.org,2024-12-31,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,1293.34,NULL,NULL,NULL,NULL,NULL
+cus_RVCj6heMDxRmyK,neil@altaqwa.org,"Al-Taqwa Academy",neil@altaqwa.org,2024-12-31,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,past_due,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_RVCXdDc8SlXyee,ghilario@sdss-bellflower.org,"St. Dominic Savio School",ghilario@sdss-bellflower.org,2024-12-31,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,660.00,NULL,NULL,NULL,NULL,NULL
+cus_RVGgrziPGlZgOu,admin@bbcsyorktown.org,"Bethel Baptist Christian School",admin@bbcsyorktown.org,2025-01-01,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,2634.70,NULL,NULL,NULL,NULL,NULL
+cus_RVGz6gjmiDPgSq,payables@sd91.bc.ca,"Nechako Lakes School District",payables@sd91.bc.ca,2025-01-01,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,past_due,NULL,NULL,NULL,NULL,0.00,,3950.00,NULL,NULL,NULL,NULL,NULL
+cus_RVHfu5ETfuSCO0,spadilla@matagordaisd.org,"Matagorda ISD",spadilla@matagordaisd.org,2025-01-01,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,past_due,NULL,NULL,NULL,NULL,0.00,,1974.70,NULL,NULL,NULL,NULL,NULL
+cus_RVHRYPgtdYyTj4,bo.ballay@genuinefoods.com,"Catlin Gabel School",bo.ballay@genuinefoods.com,2025-01-01,NULL,price_1PuMdhFk5swmLb4nUFIMSlYO,past_due,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_RVJnRJ03TUmZ8s,awinn@ignitehm.org,"Ignite Homeschool Ministriessss",awinn@ignitehm.org,2025-01-01,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,1320.00,NULL,NULL,NULL,NULL,NULL
+cus_SlboglxVFlL2RJ,bennett@nourish-usa.com,"Nourish Foodservice",bennett@nourish-usa.com,2025-07-29,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,528.00,NULL,NULL,NULL,NULL,NULL
+cus_SlByLCvJG0gJ5e,businessoffice@rtnj.org,"Randolph Township Schools",businessoffice@rtnj.org,2025-07-28,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_SlCniOnM1C3MuF,cummel@faithlafyette.org,"Faith Christian School",cummel@faithlafyette.org,2025-07-28,NULL,price_1PuMdhFk5swmLb4nUFIMSlYO,past_due,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_Sld46SkamJ1sin,tony@topchoicecateringofcc.com,"Top Choice Catering",tony@topchoicecateringofcc.com,2025-07-29,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,past_due,NULL,NULL,NULL,NULL,0.00,,525.00,NULL,NULL,NULL,NULL,NULL
+cus_SlD8dcH1GYhWXn,jcardinal@seacoastchristian.org,"Seacoast Christian School",jcardinal@seacoastchristian.org,2025-07-28,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_SlDPcDPHTFWsRW,cboultif@sd53.bc.ca,"School District No. 53 (Okanagan Similkameen)",cboultif@sd53.bc.ca,2025-07-28,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,past_due,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_SlGfehiXYtPPHv,finance@plccharterschools.org,"PLC Charter Schools",finance@plccharterschools.org,2025-07-28,NULL,price_1PuMdhFk5swmLb4nUFIMSlYO,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_SlHY7ZXQJ2CRGM,Countryhouse@saintmike.org,"Country House – St. Mike’s School",Countryhouse@saintmike.org,2025-07-28,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,653.00,NULL,NULL,NULL,NULL,NULL
+cus_SlISfSab4Mozk9,meagan.tolbert@stpaul-millington.org,"St. Paul Lutheran School",meagan.tolbert@stpaul-millington.org,2025-07-28,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,trialing,NULL,NULL,NULL,NULL,0.00,,500.00,NULL,NULL,NULL,NULL,NULL
+cus_SmcGz1ThYMw4A9,justinlambon@grandcanyonschool.org,"Grand Canyon Unified School District",justinlambon@grandcanyonschool.org,2025-07-31,NULL,price_1Rr8SOFk5swmLb4nWAZ0VRqc,past_due,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_SmjkrKptDY1E6d,pfillebrown5@gmail.com,"Catering by Hot Dish",pfillebrown5@gmail.com,2025-08-01,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,1306.00,NULL,NULL,NULL,NULL,NULL
+cus_SmjQiAfv2ocOX9,jrynne@ck-school.org,"Christ the King School",jrynne@ck-school.org,2025-08-01,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,910.00,NULL,NULL,NULL,NULL,NULL
+cus_Smk2JvrUMvGCRc,bennett@nourish-usa.com,"Nourish Foodservice",bennett@nourish-usa.com,2025-08-01,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,past_due,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_SmkEL9chBrjvb1,mnitsche@cajetan.org,"St. Cajetan Academy",mnitsche@cajetan.org,2025-08-01,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_SmkMAuCU4kTvGu,lelaouita@roadrunners24.net,"Stanfield Elementary School",lelaouita@roadrunners24.net,2025-08-01,NULL,price_1Rr8SOFk5swmLb4nWAZ0VRqc,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_SmkV8SzxggTMmM,tdaniels@usd506.org,"Labette County Schools",tdaniels@usd506.org,2025-08-01,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_Sml77cDSwutOJC,jleuty@cornerstone.org,"Cornerstone Kitchen",jleuty@cornerstone.org,2025-08-01,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,past_due,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_Sp1s3wOitGXAM5,operations@edueatsfoodservice.com,"EduEats Food Service Company",operations@edueatsfoodservice.com,2025-08-07,NULL,,,NULL,NULL,NULL,NULL,0.00,,1000.00,NULL,NULL,NULL,NULL,NULL
+cus_SsASCJ09JwMzpT,Abernard@provincetownschools.com,"Provincetown IB Schools",Abernard@provincetownschools.com,2025-08-15,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_Svj5iUfhquKUXx,pscanlon@stepacademymn.org,"STEP Academy",pscanlon@stepacademymn.org,2025-08-25,NULL,price_1PuMM0Fk5swmLb4nh3FwJrRC,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_SvjWB92pUgY8o7,dmaxwell@sjfschool.us,"St. John Fisher School",dmaxwell@sjfschool.us,2025-08-25,NULL,price_1PuMM0Fk5swmLb4nh3FwJrRC,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_Svk2MOuC1gAGME,accountspayable@riverdale.k12.or.us,"Riverdale School District",accountspayable@riverdale.k12.or.us,2025-08-25,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_SvkDKbTzR1tEtZ,jcarreno@capstonecharterschool.org,"Capstone Academy",jcarreno@capstonecharterschool.org,2025-08-25,NULL,price_1PuMM0Fk5swmLb4nh3FwJrRC,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_Svz5Dq4mmCHb6Z,acano@glenwoodacademy.org,"Glenwood Academy",acano@glenwoodacademy.org,2025-08-25,NULL,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,,1675.00,NULL,NULL,NULL,NULL,NULL
+cus_SZ7NT9LEBdJIj7,laura.leiker@oologah.k12.ok.us,"Oologah-Talala School District",laura.leiker@oologah.k12.ok.us,2025-06-25,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_SZAhXshVg2zGmw,susannelson@ccimail.com,"Mount Academy",susannelson@ccimail.com,2025-06-25,NULL,,,NULL,NULL,NULL,NULL,0.00,,1160.00,NULL,NULL,NULL,NULL,NULL
+cus_T1dm0KvtC2mbx2,lschaub@stmarysll.org,"St. Mary School",lschaub@stmarysll.org,2025-09-09,NULL,price_1PuMM0Fk5swmLb4nh3FwJrRC,active,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_T1e2cwjYwM1h1t,business@quisqueya.org,"Quisqueya Christian School",business@quisqueya.org,2025-09-09,NULL,price_1PuMM0Fk5swmLb4nh3FwJrRC,active,NULL,NULL,NULL,NULL,0.00,,0.00,AZ,NULL,AZ,AZ,US
+cus_T1FeHcXbPJ5ONc,nsweeney@tenafly.k12.nj.us,"Tenafly Public Schools",nsweeney@tenafly.k12.nj.us,2025-09-08,NULL,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_T1qug0CW65hZzF,testv2203@gmail.com,"Test V",testv2203@gmail.com,2025-09-10,1,price_1RrOaBFv2aZcqBv5PtTIGnKy,pending,NULL,NULL,NULL,NULL,0.00,usd,NULL,NULL,NULL,NULL,NULL,NULL
+cus_T1thRwZ8v0TJxW,testv2203@gmail.com,test3,testv2203@gmail.com,2025-09-10,1,price_1RrOaBFv2aZcqBv5PtTIGnKy,pending,NULL,NULL,NULL,NULL,0.00,usd,NULL,NULL,NULL,NULL,NULL,NULL
+cus_T1tn9H9ZTS3ilC,varsha@mealmanage.com,"Test Vee",varsha@mealmanage.com,2025-09-10,1,price_1RrOaBFv2aZcqBv5PtTIGnKy,pending,NULL,NULL,NULL,NULL,0.00,usd,NULL,"3586 Elk Creek Road,",,Jonesboro,GA,US
+cus_T1tuKrgHHMGO8w,testv2203@gmail.com,test1,testv2203@gmail.com,2025-09-10,1,price_1RrOaBFv2aZcqBv5PtTIGnKy,pending,NULL,NULL,NULL,NULL,0.00,usd,NULL,"206 17th ave",,mesaa,CO,US
+cus_T1u3LUR8W5aiuO,testv2203@gmail.com,test2,testv2203@gmail.com,2025-09-10,1,price_1RrOaBFv2aZcqBv5PtTIGnKy,pending,NULL,NULL,NULL,NULL,0.00,usd,NULL,"206 17th ave",,mesa,CO,US
+cus_T4YqJ0ey3UL4HS,alejandro@tips.com.mx,"Holy Bites, LLC",alejandro@tips.com.mx,2025-09-17,0,price_1PuMM0Fk5swmLb4nh3FwJrRC,active,NULL,NULL,NULL,NULL,0.00,usd,0.00,NULL,NULL,NULL,NULL,NULL
+cus_T5sbyP7Br8UDHs,kcoffee@usd506.org,"Labette County Schools",kcoffee@usd506.org,2025-09-21,0,price_1NeSekFk5swmLb4n2jyIxWP8,active,NULL,NULL,NULL,NULL,0.00,usd,0.00,NULL,NULL,NULL,NULL,NULL
+cus_T5sOybTsyIDaWi,yolandacecere@fbclol.org,"Land O' Lakes Christian School",yolandacecere@fbclol.org,2025-09-21,0,price_1Lkgc8Fk5swmLb4nUI3CBLHl,active,NULL,NULL,NULL,NULL,0.00,usd,910.00,NULL,NULL,NULL,NULL,NULL
+cus_T6kcCDEfQQ8xt1,varsha.vee99@gmail.com,"Test School 15",varsha.vee99@gmail.com,2025-09-23,1,price_1RrOaBFv2aZcqBv5PtTIGnKy,pending,NULL,NULL,NULL,NULL,0.00,usd,NULL,"3586 Elk Creek Road,",,Jonesboro,GA,US
+cus_T6kO39gpzOOKVH,varsha.vee99@gmail.com,"Test School 14",varsha.vee99@gmail.com,2025-09-23,1,price_1RrOaBFv2aZcqBv5PtTIGnKy,pending,NULL,NULL,NULL,NULL,0.00,usd,NULL,"206 17th ave",,mesa,CO,US
+cus_T7BHTJeclALMJk,varsha@mealmanage.com,"Test school 17",varsha@mealmanage.com,2025-09-24,1,price_1RrOaBFv2aZcqBv5PtTIGnKy,pending,NULL,NULL,NULL,NULL,0.00,usd,NULL,"3586 Elk Creek Road,",,Jonesboro,GA,US
+cus_T7Qf6m66fIXcZ1,varsha@mealmanage.com,"Mountain View Schooll",varsha@mealmanage.com,2025-09-25,1,price_1RrOaBFv2aZcqBv5PtTIGnKy,pending,NULL,NULL,NULL,NULL,0.00,usd,NULL,"3586 Elk Creek Road,",,Jonesboro,GA,US
+cus_T7R1VV2dUM6sdw,varsha@mealmanage.com,"Jenny High Schooll",varsha@mealmanage.com,2025-09-25,0,price_1RrOaBFv2aZcqBv5PtTIGnKy,pending,NULL,NULL,NULL,NULL,0.00,usd,NULL,"3586 Elk Creek Road,",,Jonesboro,GA,US
+cus_T7tzrQm7krE36b,ns@gmail.com,"MM NS1",ns@gmail.com,2025-09-26,0,NULL,pending,NULL,NULL,NULL,NULL,0.00,usd,NULL,NULL,NULL,NULL,NULL,NULL
+cus_T7uG7xoXN5udJE,TestNSA2@gmail.com,"Test Demo2",TestNSA2@gmail.com,2025-09-26,1,price_1RrOaBFv2aZcqBv5PtTIGnKy,pending,NULL,NULL,NULL,NULL,0.00,usd,NULL,NULL,NULL,NULL,NULL,NULL
+cus_T7w4yBkaQ54egL,testv@gmail.com,"Hillel School",test231@test.com,2025-09-26,0,NULL,active,1,"2025-09-27 00:00:00",1,"2025-09-27 00:00:00",0.00,NULL,0.00,"3586 Elk Creek Road,",,Jonesboro,Georgia,USA
+cus_T87eyf1vjOHAUW,vamsi@test.com,"Meal Demo School",vamsipriya@meal.com,2025-09-27,0,NULL,pending,0,NULL,0,NULL,0.00,NULL,0.00,AZ,,AZ,AZ,us
+cus_T8AcvRrU2mtRCZ,testing@gmail.com,"Test School 20",testing@gmail.com,2025-09-27,1,price_1RrOaBFv2aZcqBv5PtTIGnKy,pending,NULL,NULL,NULL,NULL,0.00,usd,NULL,"3586 Elk Creek Road,",,Jonesboro,GA,US
+cus_T8GfmxhGOJJgFQ,supergrowershotlunch@gmail.com,"Super Growers Hot Lunch",supergrowershotlunch@gmail.com,2025-09-27,0,price_1Lkgc8Fk5swmLb4nUI3CBLHl,past_due,NULL,NULL,NULL,NULL,0.00,usd,0.00,AZ,NULL,AZ,AZ,US
+cus_T8GJ0HdOZ8onJw,6forks.seas@gmail.com,"6 Forks Farm Catering",6forks.seas@gmail.com,2025-09-27,0,price_1PuMM0Fk5swmLb4nh3FwJrRC,,NULL,NULL,NULL,NULL,0.00,usd,0.00,NULL,NULL,NULL,NULL,NULL
+cus_T8GoYwbl5KyQe4,jenna@deesorganic.com,"Dee's Organic Catering",jenna@deesorganic.com,2025-09-27,0,,,NULL,NULL,NULL,NULL,0.00,usd,0.00,NULL,NULL,NULL,NULL,NULL
+cus_TBfJGFf24j88Dm,shelby@deesorganic.com,"Dee's Organic Catering",shelby@deesorganic.com,2025-10-06,1,price_1PuMM0Fk5swmLb4nh3FwJrRC,past_due,NULL,NULL,NULL,NULL,0.00,usd,0.00,NULL,NULL,NULL,NULL,NULL
+cus_TBfMeF11mGh08L,kfrank@devonprep.com,devonprep,kfrank@devonprep.com,2025-10-06,0,price_1PuMM0Fk5swmLb4nh3FwJrRC,active,NULL,NULL,NULL,NULL,0.00,usd,0.00,NULL,NULL,NULL,NULL,NULL
+cus_TBfORvTZ4qGdM2,noelia@diamondmindstla.com,"Diamonds Mind Learning Academy",noelia@diamondmindstla.com,2025-10-06,0,,,NULL,NULL,NULL,NULL,NULL,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_Tc4DBDXl4Sv6zh,ns@gmail.com,"MM NS1",ns@gmail.com,2025-12-16,0,NULL,pending,NULL,NULL,NULL,NULL,0.00,NULL,NULL,NULL,NULL,NULL,NULL,NULL
+cus_TcCJeiAiOxcpib,teststripe22@gmail.com,"Test Stripe22",teststripe22@gmail.com,2025-12-16,0,NULL,pending,NULL,NULL,NULL,NULL,0.00,NULL,NULL,NULL,NULL,NULL,NULL,NULL
+cus_TcGFq38ZmtbpH8,teststripe2234@gmail.com,"Test Stripe Customer 22",teststripe2234@gmail.com,2025-12-16,0,NULL,pending,NULL,NULL,NULL,NULL,0.00,NULL,NULL,NULL,NULL,NULL,NULL,NULL
+cus_TcGk14mPZlaB1O,varsha22@gmail.com,"Test Stripe Lead 2",varsha22@gmail.com,2025-12-16,0,NULL,pending,NULL,NULL,NULL,NULL,0.00,usd,NULL,"3586 Elk Creek Road,",,Jonesboro,GA,US
+cus_TcL6IQdLtHfgf1,b.lollis@scasav.org,"Savannah Classical Academy",b.lollis@scasav.org,2025-12-16,0,,,NULL,NULL,NULL,NULL,0.00,usd,0.00,NULL,NULL,NULL,NULL,NULL
+cus_Tcw7QuQn8ffUYk,tmealmanage@gmail.com,"St.Martin high school 3",tmealmanage@gmail.com,2025-12-18,0,price_1RrOaBFv2aZcqBv5PtTIGnKy,pending,NULL,NULL,NULL,NULL,0.00,usd,NULL,NULL,NULL,NULL,NULL,NULL
+cus_TcwCPIWvbBqLCV,tmealmanage@gmail.com,"St.Martin high school 5",test12@mail.com,2025-12-18,0,NULL,pending,0,NULL,0,NULL,0.00,NULL,0.00,"2978 Schultz Streets","2978 Schultz Streets","South Orvalborough","New York",US
+cus_TcwILOymMRYY70,vlbsagro@gmail.com,"St.Martin high school 6",vlbsagro@gmail.com,2025-12-18,0,NULL,pending,NULL,NULL,NULL,NULL,0.00,NULL,NULL,NULL,NULL,NULL,NULL,NULL
+cus_TeoZ6TAZFQ9Ild,teststripeschool@gmail.com,"test stripe school",teststripeschool@gmail.com,2025-12-23,0,NULL,pending,NULL,NULL,NULL,NULL,0.00,usd,NULL,NULL,NULL,NULL,NULL,NULL
+cus_Tf6CJZZHFF8kPP,testravi@gmail.com,"Demo Test",testravi@gmail.com,2025-12-24,0,NULL,pending,NULL,NULL,NULL,NULL,0.00,NULL,NULL,NULL,NULL,NULL,NULL,NULL
+cus_Tf6NRw3RFBvkNF,testv2203@gmail.com,"MM Milestone Scotsdale",testv2203@gmail.com,2025-12-24,0,NULL,pending,NULL,NULL,NULL,NULL,0.00,NULL,NULL,NULL,NULL,NULL,NULL,NULL
+cus_TFSaAlmVRQx7OY,info@freshstartbox.com,"Fresh Start Box",info@freshstartbox.com,2025-10-16,0,,,NULL,NULL,NULL,NULL,0.00,usd,250.00,NULL,NULL,NULL,NULL,NULL
+cus_TfzYujl3M1Thn0,tmealma@gmail.com,"VS 223",tmealma@gmail.com,2025-12-26,0,NULL,pending,NULL,NULL,NULL,NULL,0.00,NULL,NULL,NULL,NULL,NULL,NULL,NULL
+cus_Tg1Kl0jJ4f0ORK,SriSR@mealmanage.com,"SRK School",SriSR@mealmanage.com,2025-12-26,0,NULL,pending,NULL,NULL,NULL,NULL,0.00,NULL,NULL,NULL,NULL,NULL,NULL,NULL
+cus_TgkTCMlKNw7Hjv,testv2203@gmail.com,"MM Milestone",testv2203@gmail.com,2025-12-28,0,NULL,pending,NULL,NULL,NULL,NULL,0.00,NULL,NULL,NULL,NULL,NULL,NULL,NULL
+cus_TgwCHj50FPJvxP,testj@test.com,"St.Joshph high School",testj@test.com,2025-12-29,0,NULL,pending,NULL,NULL,NULL,NULL,0.00,NULL,NULL,NULL,NULL,NULL,NULL,NULL
+cus_Th3nrvEm5AlLEO,SVH@gmail.com,"Summit View High School",SVH@gmail.com,2025-12-29,0,NULL,pending,NULL,NULL,NULL,NULL,0.00,usd,NULL,"206 17th ave",,mesa,CO,US
+cus_Th3vanqxfW7Dbn,stanns@test.com,"Stanns high School",stanns@test.com,2025-12-29,0,NULL,pending,NULL,NULL,NULL,NULL,0.00,NULL,NULL,NULL,NULL,NULL,NULL,NULL
+cus_Th3zeCqCHneJrx,joshphst@test.com,"St.Joshph middle School",joshphst@test.com,2025-12-29,0,NULL,pending,NULL,NULL,NULL,NULL,0.00,NULL,NULL,NULL,NULL,NULL,NULL,NULL
+cus_Th4PDJXMbh46j5,svms@gmail.com,"Summit View Middle School",svms22@gmail.com,2025-12-29,0,NULL,pending,1,"2025-12-30 00:00:00",1,"2025-12-30 00:00:00",0.00,usd,NULL,"3586 Elk Creek Road,",,Jonesboro,GA,US
+cus_Th4YMT5QqnmEso,SVKS@gmail.com,"Summit View Kindergarden School",SVKS@gmail.com,2025-12-29,0,NULL,pending,NULL,NULL,NULL,NULL,0.00,usd,NULL,"206 17th ave",,mesa,CO,US
+cus_Th5VVtG1c1qCKk,ccshool@gmail.com,"Clearview Central High School",cchshool@gmail.com,2025-12-29,0,price_1RrOaBFv2aZcqBv5PtTIGnKy,pending,NULL,NULL,NULL,NULL,0.00,usd,NULL,"3586 Elk Creek Road,",,Jonesboro,GA,US
+cus_ThhVGl9pPyqKN4,rcmadmin1@test.com,"RCM HIGH School",rcmadmin1@test.com,2025-12-31,0,NULL,pending,0,NULL,0,NULL,0.00,NULL,0.00,AZ,,AZ,AZ,us
+cus_ThhYZJ5ZOkhLlA,miracleyrs@a123.com,"Miracles In Me Childcare",miracleyrs@a123.com,2025-12-31,0,NULL,pending,0,NULL,0,NULL,0.00,NULL,0.00,FL,,FL,FL,us
+cus_Thij8oWcXuODhv,marcus2_blanchard36@test.com,"St.Martin high school 2",marcus2_blanchard36@test.com,2025-12-31,0,NULL,NULL,NULL,NULL,NULL,NULL,0.00,usd,NULL,NULL,NULL,NULL,NULL,NULL
+cus_ThLQ4LJhnKq9YS,oakridge@gmail.com,"Oakridge Elementary Schook",oakridge@gmail.com,2025-12-30,0,NULL,pending,NULL,NULL,NULL,NULL,0.00,usd,NULL,"3586 Elk Creek Road,",,Jonesboro,GA,US
+cus_ThOd5FnrM86WmV,varsha25@mealmanage.com,"SR12 School",varsha25@mealmanage.com,2025-12-30,0,NULL,pending,NULL,NULL,NULL,NULL,0.00,NULL,NULL,NULL,NULL,NULL,NULL,NULL
+cus_ThUGUntq6HCm30,Rcmadmin@test.com,"RCM School",Rcmadmin@test.com,2025-12-30,0,NULL,pending,NULL,NULL,NULL,NULL,0.00,NULL,NULL,NULL,NULL,NULL,NULL,NULL
+cus_ThUGzUWxPtRwwI,Rcmadmin@test.com,"RCM School",Rcmadmin@test.com,2025-12-30,0,NULL,pending,NULL,NULL,NULL,NULL,0.00,NULL,NULL,NULL,NULL,NULL,NULL,NULL
+cus_ThUySrfYSVqEv0,testvd@gmail.com,"TEST School 3",testvd@gmail.com,2025-12-30,0,NULL,pending,NULL,NULL,NULL,NULL,0.00,NULL,NULL,NULL,NULL,NULL,NULL,NULL
+cus_TotAMP5vL4KDWG,testsstripe@test.com,"Test stripe",testsstripe@test.com,2026-01-19,1,price_1RrOaBFv2aZcqBv5PtTIGnKy,pending,NULL,NULL,NULL,NULL,0.00,usd,NULL,NULL,NULL,NULL,NULL,NULL
+cus_TozInEoGXN9ZJM,varsha@mealmanage.com,"Test Stripe 1999",varsha@mealmanage.com,2026-01-19,0,price_1RrOaBFv2aZcqBv5PtTIGnKy,pending,NULL,NULL,NULL,NULL,0.00,usd,NULL,NULL,NULL,NULL,NULL,NULL
+cus_TpAR566iumSosM,varsha@mealmanage.com,"test stripe 2000",varsha@mealmanage.com,2026-01-20,0,NULL,pending,NULL,NULL,NULL,NULL,0.00,usd,NULL,NULL,NULL,NULL,NULL,NULL
+cus_TpBwygRKrSiIw9,mics@test.com,"MICS school",mics@test.com,2026-01-20,1,NULL,pending,NULL,NULL,NULL,NULL,0.00,usd,NULL,NULL,NULL,NULL,NULL,NULL
+cus_TRPMwzeY1MFElq,kburgmeier@cdacademy.org,"Coram Deo Academy",kburgmeier@cdacademy.org,2025-11-17,0,price_1PuMM0Fk5swmLb4nh3FwJrRC,active,NULL,NULL,NULL,NULL,0.00,usd,749.32,NULL,NULL,NULL,NULL,NULL
+cus_TSBwQjqq3sUKDq,info@levelupcateringservices.com,"Level Up Catering",info@levelupcateringservices.com,2025-11-19,0,,,NULL,NULL,NULL,NULL,NULL,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_TSBxHg6gYs1qAR,carrieb@bvschools.org,"Buena Vista School District",carrieb@bvschools.org,2025-11-19,0,,,NULL,NULL,NULL,NULL,NULL,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_TUnTXsafrw4rz7,normasalinas@westyellowstone.k12.mt.us,"West Yellowstone School",normasalinas@westyellowstone.k12.mt.us,2025-11-26,0,,,NULL,NULL,NULL,NULL,NULL,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_TZdWtVSzR621BT,rswan@terrell.k12.ga.us,"Terrell County School System",rswan@terrell.k12.ga.us,2025-12-09,0,,,NULL,NULL,NULL,NULL,NULL,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_TZdWtVSzR621Bu,rswan@terrell12.com,"Test school",rswan@terrell12.com,2025-12-09,0,,,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
+cus_TZdWtVSzR621su,rswan@terrell123.com,"Test school234",rswan@terrell123.com,2025-12-09,0,,pending,NULL,NULL,NULL,NULL,0.00,,0.00,NULL,NULL,NULL,NULL,NULL
