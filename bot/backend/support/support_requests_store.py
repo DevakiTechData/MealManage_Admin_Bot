@@ -47,7 +47,11 @@ def _next_id(existing_path: str) -> int:
 
 
 def create_support_request(*, store_path: str, req: SupportRequestCreate) -> Dict[str, Any]:
-    os.makedirs(os.path.dirname(store_path), exist_ok=True)
+    data_dir = os.path.dirname(store_path)
+    os.makedirs(data_dir, exist_ok=True)
+    # New: store each created ticket as its own JSON file for easy viewing.
+    created_dir = os.path.join(data_dir, "created_tickets")
+    os.makedirs(created_dir, exist_ok=True)
     with _LOCK:
         new_id = _next_id(store_path)
         created_at = _utc_now_iso()
@@ -65,6 +69,12 @@ def create_support_request(*, store_path: str, req: SupportRequestCreate) -> Dic
             "attachment_name": req.attachment_name or "",
             "attachment_original_name": req.attachment_original_name or "",
         }
+        # Write per-ticket JSON
+        ticket_path = os.path.join(created_dir, f"{new_id}.json")
+        with open(ticket_path, "w", encoding="utf-8") as tf:
+            json.dump(obj, tf, ensure_ascii=False, indent=2)
+            tf.write("\n")
+        # Keep legacy JSONL append (backward compatibility)
         with open(store_path, "a", encoding="utf-8") as f:
             f.write(json.dumps(obj, ensure_ascii=False) + "\n")
     return {"ok": True, "id": new_id, "created_at_utc": created_at}

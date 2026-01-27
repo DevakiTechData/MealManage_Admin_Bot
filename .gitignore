@@ -10,3 +10,4 @@ bot/backend/data/support_requests.jsonl
 bot/backend/data/support_vectors.jsonl
 bot/backend/data/support_audit.jsonl
 bot/backend/data/support_attachments/
+bot/backend/data/created_tickets/

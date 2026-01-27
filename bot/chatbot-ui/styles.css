@@ -37,10 +37,10 @@ body {
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  border: none;
-  background: var(--accent);
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(211, 47, 47, 0.4);
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--accent);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
   cursor: pointer;
   display: grid;
   place-items: center;
@@ -50,14 +50,16 @@ body {
 
 .chat-launcher:hover {
   transform: scale(1.05);
-  background: var(--accent-hover);
+  background: #fff;
+  border-color: var(--accent);
 }
 
 .chat-launcher-img {
   width: 32px;
   height: 32px;
   object-fit: contain;
-  filter: brightness(0) invert(1);
+  /* Don't invert/flatten colors for the launcher icon */
+  filter: none;
 }
 
 .chat-launcher-text {
