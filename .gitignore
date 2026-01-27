@@ -3,3 +3,10 @@
 .venv
 __pycache__
 *.pyc
+
+# Generated runtime data (do not commit)
+bot/backend/data/chat_logs.jsonl
+bot/backend/data/support_requests.jsonl
+bot/backend/data/support_vectors.jsonl
+bot/backend/data/support_audit.jsonl
+bot/backend/data/support_attachments/
