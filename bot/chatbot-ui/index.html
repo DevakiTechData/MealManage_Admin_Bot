@@ -4,6 +4,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <!-- Avoid stale cached HTML during local demos -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>MealManage Admin Support Bot</title>
   <link rel="stylesheet" href="styles.css?v=3" />
 </head>
@@ -64,8 +68,24 @@
       </div>
     </div>
 
-    <!-- School (read-only, taken from logged-in user profile) -->
-    <div class="school-id-banner">
+    <!-- Primary actions (tab-style) -->
+    <div class="chat-action-bar" aria-label="Primary actions">
+      <div class="chat-tab">
+        <button id="askTabBtn" class="tab-btn active" type="button" aria-label="Ask Question" title="Ask Question">
+          Ask Question
+        </button>
+      </div>
+
+      <div class="chat-tab">
+        <button id="createTicketBtn" class="tab-btn" type="button" aria-label="Create Ticket" title="Create Ticket">
+          Create Ticket
+        </button>
+      </div>
+    </div>
+
+    <!-- School (read-only, taken from logged-in user profile)
+         Hidden to keep the UI simple; still stored/used for backend context. -->
+    <div class="school-id-banner hidden" aria-hidden="true">
       <span>SCHOOL</span>
       <div id="schoolNameDisplay" style="font-weight:600;">—</div>
     </div>
@@ -116,7 +136,7 @@
           />
         </svg>
       </button>
-      <button id="sendBtn" class="send-btn" aria-label="Send">Send</button>
+      <button id="sendBtn" class="send-btn" type="button" aria-label="Send" title="Send">Send</button>
     </div>
   </div>
 
@@ -185,6 +205,8 @@
     const fileInput = document.getElementById("fileInput");
     const attachBtn = document.getElementById("attachBtn");
     const sendBtn = document.getElementById("sendBtn");
+    const askTabBtn = document.getElementById("askTabBtn");
+    const createTicketBtn = document.getElementById("createTicketBtn");
     const attachmentBar = document.getElementById("attachmentBar");
     const attachmentNameEl = document.getElementById("attachmentName");
     const removeAttachmentBtn = document.getElementById("removeAttachmentBtn");
@@ -232,6 +254,9 @@
       "1) Hello Devaki.\n2) Ask your support question or\ndescribe the issue.\n3) I can answer or draft a support\nrequest.",
       // Older “how can I help” welcome variants
       "Hello Devaki — how can I help? Tell me what you’re trying to do or what issue you’re seeing, and I can answer or draft a support request.",
+      // Inactivity prompts (remove from history to keep UI clean)
+      "Would you like to continue the chat?",
+      "We have not heard from you for some time. Do you wish to continue to chat?",
     ]);
 
     // Support attachment state (uploaded file stored on backend)
@@ -247,6 +272,15 @@
     let inactivityT2 = null;
     let inactivityPrompted1 = false;
     let inactivityPrompted2 = false;
+
+    // Tab mode: answer vs ticket
+    let activeAssistMode = "answer"; // answer|ticket
+
+    function setActiveTab(mode) {
+      activeAssistMode = mode === "ticket" ? "ticket" : "answer";
+      askTabBtn?.classList.toggle("active", activeAssistMode === "answer");
+      createTicketBtn?.classList.toggle("active", activeAssistMode === "ticket");
+    }
 
     function setPendingAttachment(att) {
       pendingAttachment = att;
@@ -275,6 +309,21 @@
       sendBtn.style.cursor = sendBtn.disabled ? "not-allowed" : "pointer";
     }
 
+    function getLastMeaningfulUserText() {
+      const items = getChatItems();
+      for (let i = items.length - 1; i >= 0; i--) {
+        const m = items[i];
+        if (m?.role !== "user") continue;
+        const t = ((m?.text || "") + "").trim();
+        if (!t) continue;
+        // Ignore command-like messages
+        if (/\b(create|raise|open|submit|log)\b.*\b(ticket|request|case)\b/i.test(t)) continue;
+        if (/^(yes|no|ok|okay|thanks|thank you)$/i.test(t)) continue;
+        return t;
+      }
+      return "";
+    }
+
     function hideSupportRequestModal() {
       supportRequestModal.classList.add("user-hidden");
       supportRequestModal.setAttribute("aria-hidden", "true");
@@ -290,9 +339,7 @@
       srError.style.display = "none";
       srError.textContent = "";
 
-      // Prefer selected issue type (from welcome buttons) if present.
-      const preferredIssue = selectedIssueType ? selectedIssueType : (draft.issue || "Other").toString();
-      srIssue.value = preferredIssue;
+      srIssue.value = (draft.issue || "Other").toString();
       srStatus.value = (draft.status || "New").toString();
       srTitle.value = (draft.title || "Support request").toString();
       srDescription.value = (draft.description || "").toString();
@@ -318,6 +365,19 @@
       // Preserve newlines for numbered answers
       t = t.replace(/\r\n/g, "\n");
       // Trim each line but keep line breaks
+      t = t
+        .split("\n")
+        .map(line => line.trimEnd())
+        .join("\n")
+        .trim();
+      return t;
+    }
+
+    function sanitizeUserText(text) {
+      let t = (text || "").toString();
+      // Keep UI clean if a user pastes markdown-like text
+      t = t.replace(/\*/g, "");
+      t = t.replace(/\r\n/g, "\n");
       t = t
         .split("\n")
         .map(line => line.trimEnd())
@@ -360,10 +420,14 @@
       inactivityPrompted1 = false;
       inactivityPrompted2 = false;
 
-      // Demo-friendly timings (can be adjusted)
+      // Keep the UI clean: disable inactivity prompts by default.
+      // (Enable later if needed for a specific demo.)
+      const ENABLE_INACTIVITY_PROMPTS = false;
+      if (!ENABLE_INACTIVITY_PROMPTS) return;
+
       // NOTE: Browsers may throttle timers in background tabs.
-      const ms1 = 30 * 1000; // 30 seconds
-      const ms2 = 60 * 1000; // 60 seconds
+      const ms1 = 10 * 60 * 1000; // 10 minutes
+      const ms2 = 20 * 60 * 1000; // 20 minutes
 
       inactivityT1 = setTimeout(() => {
         if (chatModal.classList.contains("chat-hidden")) return;
@@ -395,12 +459,21 @@
     }
 
     function addMessage(role, text) {
+      // Best-effort: convert legacy "quick help" plain text into a structured card.
+      if (role === "bot") {
+        const card = parseQuickHelpTextToCard(text);
+        if (card) {
+          addStructuredCard(card);
+          return;
+        }
+      }
+
       const row = document.createElement("div");
       row.className = `msg-row ${role}`;
 
       const bubble = document.createElement("div");
       bubble.className = `bubble ${role}`;
-      bubble.textContent = role === "bot" ? sanitizeBotText(text) : text;
+      bubble.textContent = role === "bot" ? sanitizeBotText(text) : sanitizeUserText(text);
 
       row.appendChild(bubble);
       messagesEl.appendChild(row);
@@ -415,10 +488,215 @@
       saveChatToLocalStorage(role, text);
     }
 
-    function saveChatToLocalStorage(role, text) {
+    function parseQuickHelpTextToCard(text) {
+      const t = sanitizeBotText(text || "");
+      if (!t) return null;
+      if (!/quick help/i.test(t)) return null;
+
+      // Extract title
+      const titleLine = (t.split("\n")[0] || "").trim();
+      if (!titleLine) return null;
+
+      const card = {
+        title: titleLine,
+        checks: [],
+        questions: [],
+        choiceChips: [],
+        nextStep: "",
+      };
+
+      const lines = t.split("\n").map(x => x.trim()).filter(Boolean);
+      const idxChecks = lines.findIndex(l => /^quick checks$/i.test(l));
+      const idxQ = lines.findIndex(l => /^two quick questions$/i.test(l));
+      const idxChoose = lines.findIndex(l => /^choose one$/i.test(l));
+      const idxNext = lines.findIndex(l => /^next step$/i.test(l));
+
+      // Checks (bullet lines)
+      if (idxChecks !== -1) {
+        const end = idxQ !== -1 ? idxQ : (idxChoose !== -1 ? idxChoose : lines.length);
+        for (let i = idxChecks + 1; i < end; i++) {
+          const l = lines[i];
+          if (l.startsWith("- ")) {
+            const txt = l.replace(/^-+\s*/, "").trim();
+            if (!txt || txt.toLowerCase().includes("tip:")) continue;
+            if (txt.toLowerCase() === "[redacted-url]") continue;
+            card.checks.push({ text: txt });
+          }
+        }
+      }
+
+      // Questions (next two lines that aren't section headers)
+      if (idxQ !== -1) {
+        const end = idxChoose !== -1 ? idxChoose : (idxNext !== -1 ? idxNext : lines.length);
+        const qs = [];
+        for (let i = idxQ + 1; i < end; i++) {
+          const l = lines[i];
+          if (!l) continue;
+          if (/^choose one$/i.test(l) || /^next step$/i.test(l)) break;
+          // Skip placeholder lines
+          if (l.toLowerCase().startsWith("tip:")) continue;
+          qs.push(l.replace(/^\d+\)\s*/, "").trim());
+        }
+        const q2chips = ["Blank", "Error", "Loading"];
+        if (qs[0]) card.questions.push({ q: qs[0], chips: [] });
+        if (qs[1]) card.questions.push({ q: qs[1], chips: q2chips });
+        card.choiceChips = q2chips;
+      }
+
+      // Chips (parse [X] tokens)
+      if (idxChoose !== -1) {
+        const end = idxNext !== -1 ? idxNext : lines.length;
+        const tokenText = lines.slice(idxChoose + 1, end).join(" ");
+        const matches = tokenText.match(/\[[^\]]+\]/g) || [];
+        const chips = matches.map(m => m.replace(/^\[|\]$/g, "").trim()).filter(Boolean);
+        if (chips.length) {
+          card.choiceChips = chips.slice(0, 8);
+        }
+      }
+
+      // Next step line
+      if (idxNext !== -1) {
+        for (let i = idxNext + 1; i < lines.length; i++) {
+          const l = lines[i];
+          if (!l) continue;
+          if (l.toLowerCase().startsWith("tip:")) continue;
+          card.nextStep = l;
+          break;
+        }
+      }
+
+      // Minimal validity
+      if (!card.title) return null;
+      return card;
+    }
+
+    function addStructuredCard(card) {
+      const row = document.createElement("div");
+      row.className = "msg-row bot";
+
+      const bubble = document.createElement("div");
+      bubble.className = "bubble bot";
+
+      const wrap = document.createElement("div");
+      wrap.className = "support-card";
+
+      const title = document.createElement("div");
+      title.className = "support-card-title";
+      title.textContent = (card?.title || "").toString();
+      wrap.appendChild(title);
+
+      function section(label) {
+        const s = document.createElement("div");
+        s.className = "support-card-section";
+        const l = document.createElement("div");
+        l.className = "support-card-label";
+        l.textContent = label;
+        s.appendChild(l);
+        return s;
+      }
+
+      // Quick checks
+      const checks = Array.isArray(card?.checks) ? card.checks : [];
+      if (checks.length) {
+        const s = section("Quick checks");
+        const ul = document.createElement("ul");
+        ul.className = "support-card-list";
+        checks.forEach(it => {
+          const li = document.createElement("li");
+          const txt = (it?.text || "").toString();
+          const linkLabel = (it?.linkLabel || "").toString();
+          const linkUrl = (it?.linkUrl || "").toString();
+          if (linkLabel && linkUrl) {
+            // "text" is treated as prefix (e.g., "Open the guide:")
+            if (txt) {
+              li.appendChild(document.createTextNode(txt + " "));
+            }
+            const a = document.createElement("a");
+            a.textContent = linkLabel;
+            a.href = linkUrl;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            li.appendChild(a);
+          } else {
+            li.textContent = txt;
+          }
+          ul.appendChild(li);
+        });
+        s.appendChild(ul);
+        wrap.appendChild(s);
+      }
+
+      // Two quick questions (max 2)
+      const questions = Array.isArray(card?.questions) ? card.questions.slice(0, 2) : [];
+      if (questions.length) {
+        const s = section("Two quick questions");
+        const ol = document.createElement("ol");
+        ol.className = "support-card-questions";
+        questions.forEach(q => {
+          const li = document.createElement("li");
+          li.textContent = (q?.q || "").toString();
+          ol.appendChild(li);
+        });
+        s.appendChild(ol);
+        wrap.appendChild(s);
+      }
+
+      // Choose one (chips)
+      const choiceChips = Array.isArray(card?.choiceChips) ? card.choiceChips : [];
+      const chipsFromQs = questions.flatMap(q => (Array.isArray(q?.chips) ? q.chips : []));
+      const chipsAll = [...new Set([...chipsFromQs, ...choiceChips].map(x => (x || "").toString()).filter(Boolean))];
+      if (chipsAll.length) {
+        const s = section("Choose one");
+        const chipWrap = document.createElement("div");
+        chipWrap.className = "support-card-chips";
+        chipsAll.forEach(c => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip-btn";
+          b.textContent = c;
+          b.addEventListener("click", () => {
+            chatInput.value = c;
+            updateSendEnabled();
+            handleSend();
+          });
+          chipWrap.appendChild(b);
+        });
+        s.appendChild(chipWrap);
+        wrap.appendChild(s);
+      }
+
+      // Next step
+      const nextStep = (card?.nextStep || "").toString().trim();
+      if (nextStep) {
+        const s = section("Next step");
+        const p = document.createElement("div");
+        p.className = "support-card-next";
+        p.textContent = nextStep;
+        s.appendChild(p);
+        wrap.appendChild(s);
+      }
+
+      bubble.appendChild(wrap);
+      row.appendChild(bubble);
+      messagesEl.appendChild(row);
+
+      const meta = document.createElement("div");
+      meta.className = "msg-meta";
+      meta.textContent = `Bot • ${nowLabel()}`;
+      messagesEl.appendChild(meta);
+
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+      saveChatToLocalStorage("bot", card?.title || "Support help", { kind: "support_card", card });
+    }
+
+    function saveChatToLocalStorage(role, text, extra = null) {
       const existing = JSON.parse(localStorage.getItem(LS_CHAT) || "[]");
       const safeText = role === "bot" ? sanitizeBotText(text) : text;
-      existing.push({ role, text: safeText, ts: Date.now() });
+      const item = { role, text: safeText, ts: Date.now() };
+      if (extra && typeof extra === "object") {
+        Object.assign(item, extra);
+      }
+      existing.push(item);
       localStorage.setItem(LS_CHAT, JSON.stringify(existing));
     }
 
@@ -461,14 +739,32 @@
     function loadChatFromLocalStorage() {
       const items = getChatItems();
       if (!items.length) return;
+      const user = getSavedUser();
 
       items.forEach(m => {
+        if (m?.role === "bot") {
+          const card = parseQuickHelpTextToCard(m.text);
+          if (card) {
+            addStructuredCard(card);
+            return;
+          }
+        }
+        if (m?.kind === "support_card" && m?.card) {
+          addStructuredCard(m.card);
+          return;
+        }
+        // Re-render saved ticket drafts with the “open” button (so + works even after refresh)
+        if (m?.kind === "draft_ticket" && m?.draft && user) {
+          renderSupportDraftMessage(user, m.draft, { persist: false });
+          return;
+        }
+
         const row = document.createElement("div");
         row.className = `msg-row ${m.role}`;
 
         const bubble = document.createElement("div");
         bubble.className = `bubble ${m.role}`;
-        bubble.textContent = m.role === "bot" ? sanitizeBotText(m.text) : m.text;
+        bubble.textContent = m.role === "bot" ? sanitizeBotText(m.text) : sanitizeUserText(m.text);
 
         row.appendChild(bubble);
         messagesEl.appendChild(row);
@@ -655,7 +951,7 @@
       ].join("\n");
     }
 
-    function addSupportDraftMessage(user, draft) {
+    function renderSupportDraftMessage(user, draft, { persist = true } = {}) {
       const textForHistory = formatSupportDraft(draft);
 
       const row = document.createElement("div");
@@ -683,13 +979,9 @@
       const openBtn = document.createElement("button");
       openBtn.className = "sr-open-btn";
       openBtn.type = "button";
-      openBtn.setAttribute("aria-label", "Open support request");
-      openBtn.setAttribute("title", "Open support request");
-      openBtn.innerHTML = `
-        <svg class="sr-open-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      `;
+      openBtn.setAttribute("aria-label", "Proceed");
+      openBtn.setAttribute("title", "Proceed");
+      openBtn.textContent = "Proceed";
 
       copyBtn.addEventListener("click", async () => {
         try {
@@ -722,15 +1014,37 @@
 
       messagesEl.scrollTop = messagesEl.scrollHeight;
 
-      // Persist in local chat history (as text)
-      saveChatToLocalStorage("bot", textForHistory);
+      if (persist) {
+        // Persist in local chat history as a structured draft so it can be reopened after refresh
+        saveChatToLocalStorage("bot", textForHistory, { kind: "draft_ticket", draft });
+      }
+    }
+
+    function addSupportDraftMessage(user, draft) {
+      return renderSupportDraftMessage(user, draft, { persist: true });
     }
 
     async function sendToSupportAssistApi(user, message) {
       await ensureSupportIndex();
       // Provide a small context window so vague follow-ups ("still facing issue") don't draft generic tickets.
-      const history = getChatItems();
-      const tail = history.slice(-6);
+      const SKIP_BOT_TEXTS = new Set([
+        "Would you like to continue the chat?",
+        "We have not heard from you for some time. Do you wish to continue to chat?",
+        "How may I help you today?",
+      ]);
+
+      const history = getChatItems().filter(m => {
+        if (m?.kind === "draft_ticket") return false;
+        const t = ((m?.text || "") + "").trim();
+        if (!t) return false;
+        if (m?.role === "bot" && SKIP_BOT_TEXTS.has(t)) return false;
+        // Skip welcome card text in context (it’s noisy and pushes out the user’s issue).
+        if (m?.role === "bot" && t.includes("Some things you can ask me:")) return false;
+        return true;
+      });
+
+      // Build context from the last few meaningful turns
+      const tail = history.slice(-8);
       const context = tail
         .map(m => `${m.role === "user" ? "User" : "Bot"}: ${(m.text || "").toString().trim()}`)
         .join("\n")
@@ -743,16 +1057,20 @@
           user_id: user.user_id,
           name: user.name || "",
           message,
-          mode: "auto",
+          mode: activeAssistMode,
           context,
           attachment_name: pendingAttachment?.stored_name || "",
           attachment_original_name: pendingAttachment?.original_name || "",
         }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.detail || "Support assist failed");
+      if (!res.ok) throw new Error(`HTTP ${res.status}: ${data.detail || "Support assist failed"}`);
 
       if (data.intent === "answer" && data.answer) {
+        if (data.card) return { kind: "card", card: data.card, text: data.answer };
+        // Fallback: attempt to parse plain text into a structured card
+        const parsed = parseQuickHelpTextToCard(data.answer);
+        if (parsed) return { kind: "card", card: parsed, text: data.answer };
         return { kind: "answer", text: data.answer };
       }
       if (data.intent === "draft_ticket" && data.draft) {
@@ -926,16 +1244,34 @@
         const res = await sendToSupportAssistApi(user, message);
         if (res?.kind === "draft" && res.draft) {
           addSupportDraftMessage(user, res.draft);
+        } else if (res?.kind === "card" && res.card) {
+          addStructuredCard(res.card);
         } else {
           addMessage("bot", res?.text || "(no reply)");
         }
       } catch (err) {
-        addMessage("bot", "Sorry—backend failed. Check server logs.");
+        const msg = (err && err.message) ? err.message : String(err || "");
+        addMessage(
+          "bot",
+          `Sorry—backend failed.\n${msg ? `Details: ${msg}` : "Please check server logs."}`
+        );
         console.error(err);
       }
     }
 
     sendBtn.addEventListener("click", handleSend);
+
+    // Tab behavior (visual + mode selection)
+    askTabBtn?.addEventListener("click", () => {
+      setActiveTab("answer");
+      chatInput?.focus();
+    });
+
+    createTicketBtn?.addEventListener("click", () => {
+      setActiveTab("ticket");
+      chatInput?.focus();
+    });
+
     chatInput.addEventListener("input", updateSendEnabled);
     chatInput.addEventListener("input", () => {
       scheduleInactivityPrompts();

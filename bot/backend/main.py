@@ -1,17 +1,26 @@
 from __future__ import annotations
 
 import csv
+import json
 import os
 import re
+import sys
+import time
 import traceback
 import uuid
 
 from typing import Dict, List, Optional
 
 from dotenv import load_dotenv
-from fastapi import Depends, FastAPI, File, HTTPException, Query, UploadFile
+from fastapi import Depends, FastAPI, File, HTTPException, Query, UploadFile, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
+
+# Ensure `bot/backend` is on sys.path so imports like `llm_client`, `rag`, `support`
+# work whether uvicorn is started from repo root or from inside `bot/backend/`.
+BASE_DIR = os.path.dirname(__file__)
+if BASE_DIR not in sys.path:
+    sys.path.insert(0, BASE_DIR)
 
 from llm_client import embed_texts, generate_bot_reply_rag
 from rag.local_vector_store import LocalVectorStore
@@ -21,8 +30,10 @@ from storage.factory import get_storage
 from support.support_kb import ingest_support_csv_to_store
 from support.support_logic import (
     build_answer_from_hits,
+    build_support_card,
     build_ticket_description_template,
     classify_issue,
+    detect_intent_kind,
     format_support_answer,
     is_draft_reply_command,
     is_confusion,
@@ -31,26 +42,31 @@ from support.support_logic import (
     looks_like_expectation,
     looks_like_issue_report,
     looks_like_question,
+    should_auto_draft,
+    strip_formatting,
+    type_code_to_issue,
+    extract_ticket_seed,
     wants_ticket,
     make_title,
     retrieve_similar,
     suggest_attachment_checklist,
+            build_steps_from_hits,
 )
-from support.quick_answers import quick_answer
 from support.support_requests_store import SupportRequestCreate, create_support_request
 from support_rag.chroma_support import ingest_support_csv_to_chroma, retrieve_support_tickets
 
 
 # Load backend/.env
-BASE_DIR = os.path.dirname(__file__)
 load_dotenv(os.path.join(BASE_DIR, "..", ".env"))
 
 app = FastAPI(title="Chatbot Backend", version="2.0.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # dev only
-    allow_credentials=True,
+    # Dev/demo CORS: allow the static UI to call the API.
+    # NOTE: Use explicit origins in production.
+    allow_origins=["*"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -59,16 +75,83 @@ DATA_DIR = os.path.join(BASE_DIR, "data")
 SUPPORT_STORE_PATH = os.path.join(DATA_DIR, "support_vectors.jsonl")
 SUPPORT_REQUESTS_PATH = os.path.join(DATA_DIR, "support_requests.jsonl")
 SUPPORT_CSV_PATH = os.path.join(BASE_DIR, "knowledge", "SupportRequestOld1.csv")
+SUPPORT_CSV_PATHS = [
+    os.path.join(BASE_DIR, "knowledge", "SupportRequestOld.csv"),
+    os.path.join(BASE_DIR, "knowledge", "SupportRequestOld1.csv"),
+]
 SUPPORT_ATTACHMENTS_DIR = os.path.join(DATA_DIR, "support_attachments")
+SUPPORT_AUDIT_PATH = os.path.join(DATA_DIR, "support_audit.jsonl")
 SUPPORT_CHROMA_PATH = os.path.join(DATA_DIR, "chroma_db")
 SUPPORT_CHROMA_COLLECTION = os.getenv("SUPPORT_CHROMA_COLLECTION", "support_tickets")
 
 USER_ID_PATTERN = re.compile(r"^[A-Za-z0-9_-]{3,32}$")
 
 
+def _append_support_audit(*, record: Dict) -> None:
+    """
+    Best-effort audit log for support assist:
+    - question
+    - matched ticket IDs (top hits)
+    - outcome
+    """
+    try:
+        os.makedirs(DATA_DIR, exist_ok=True)
+        rec = dict(record or {})
+        rec.setdefault("ts", int(time.time()))
+        with open(SUPPORT_AUDIT_PATH, "a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    except Exception:
+        # audit must never break user flow
+        pass
+
+
 def storage_dep() -> Storage:
     # Cached singleton per process (see storage.factory.get_storage)
     return get_storage(data_dir=DATA_DIR)
+
+def _support_card_to_text(card: Dict) -> str:
+    """
+    Plain-text fallback for older UIs that don't render structured cards.
+    """
+    if not isinstance(card, dict):
+        return "Support help"
+    parts: List[str] = []
+    title = (card.get("title") or "").strip()
+    if title:
+        parts.append(title)
+    checks = card.get("checks") or []
+    if isinstance(checks, list) and checks:
+        parts.append("")
+        parts.append("Quick checks")
+        for it in checks[:6]:
+            if not isinstance(it, dict):
+                continue
+            t = (it.get("text") or "").strip()
+            ll = (it.get("linkLabel") or "").strip()
+            if t and ll:
+                parts.append(f"- {t} {ll}")
+            elif t:
+                parts.append(f"- {t}")
+    qs = card.get("questions") or []
+    if isinstance(qs, list) and qs:
+        parts.append("")
+        parts.append("Two quick questions")
+        for i, q in enumerate(qs[:2], start=1):
+            if isinstance(q, dict):
+                qt = (q.get("q") or "").strip()
+                if qt:
+                    parts.append(f"{i}) {qt}")
+    chips = card.get("choiceChips") or []
+    if isinstance(chips, list) and chips:
+        parts.append("")
+        parts.append("Choose one")
+        parts.append(" ".join([f"[{c}]" for c in chips if str(c).strip()]))
+    ns = (card.get("nextStep") or "").strip()
+    if ns:
+        parts.append("")
+        parts.append("Next step")
+        parts.append(ns)
+    return "\n".join([p for p in parts if p is not None]).strip() or "Support help"
 
 
 class UserIdRequest(BaseModel):
@@ -200,11 +283,21 @@ def ingest():
 @app.post("/api/ingest/support")
 def ingest_support():
     """
-    Build the support-ticket retrieval index from knowledge/SupportRequestOld1.csv.
+    Build the support-ticket retrieval index from knowledge/SupportRequestOld*.csv.
     Creates bot/backend/data/support_vectors.jsonl
     """
     try:
-        return ingest_support_csv_to_store(csv_path=SUPPORT_CSV_PATH, store_path=SUPPORT_STORE_PATH)
+        results = []
+        total = 0
+        for p in SUPPORT_CSV_PATHS:
+            if not os.path.exists(p):
+                continue
+            r = ingest_support_csv_to_store(csv_path=p, store_path=SUPPORT_STORE_PATH)
+            results.append(r)
+            total += int(r.get("tickets_indexed") or 0)
+        if not results:
+            return {"ok": False, "detail": "No SupportRequestOld*.csv files found in knowledge/."}
+        return {"ok": True, "sources": results, "tickets_indexed_total": total, "store_path": SUPPORT_STORE_PATH}
     except Exception as e:
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=str(e))
@@ -428,11 +521,33 @@ def support_assist(payload: SupportAssistRequest):
     context = (payload.context or "").strip()
     attachment_name = (payload.attachment_name or "").strip()
     attachment_original_name = (payload.attachment_original_name or "").strip()
+    intent_kind = detect_intent_kind(message)
 
     if not USER_ID_PATTERN.fullmatch(user_id):
         raise HTTPException(status_code=400, detail="Invalid user_id.")
     if not message:
         raise HTTPException(status_code=400, detail="Message is required.")
+
+    # If we recently suggested troubleshooting and user replies "no/still",
+    # switch to a ticket draft (CSV-first).
+    # NOTE: In "answer" tab mode we avoid auto-drafting; we instead show a CTA to Create Ticket.
+    if mode != "answer" and should_auto_draft(message=message, context=context):
+        seed = extract_ticket_seed(message=message, context=context) or message
+        issue = classify_issue(seed)
+        draft = {
+            "issue": issue,
+            "status": "New",
+            "title": make_title(seed, issue) or "Support request",
+            "description": build_ticket_description_template(message=strip_formatting(seed), issue=issue),
+            "attachment_checklist": suggest_attachment_checklist(issue),
+        }
+        return {
+            "intent": "draft_ticket",
+            "issue": issue,
+            "draft": draft,
+            "similar_tickets": [],
+            "note": "Got it — I’ll prepare a ticket draft. Review and submit when ready.",
+        }
 
     if is_greeting(message):
         fn = (name.split() or [""])[0].strip()
@@ -491,20 +606,50 @@ def support_assist(payload: SupportAssistRequest):
             # Never fail the request due to screenshot parsing
             pass
 
+    similar, hits = retrieve_similar(store_path=SUPPORT_STORE_PATH, message=effective_message, top_k=5)
+    # Use multiple hits to produce better step lists for "Ask Question" answers.
+    steps = build_steps_from_hits(hits=hits, max_steps=6, max_hits=6)
+    answer = "\n".join(steps).strip()
+    used_ticket_id = ""
     issue = classify_issue(effective_message)
 
-    similar, hits = retrieve_similar(store_path=SUPPORT_STORE_PATH, message=effective_message, top_k=5)
-    answer = build_answer_from_hits(effective_message, hits)
+    # If retrieval strongly suggests a typeCode, prefer it (CSV-grounded classification).
+    try:
+        if similar:
+            top = similar[0]
+            mapped = type_code_to_issue(getattr(top, "type_code", "") or "")
+            if mapped != "Other" and issue == "Other" and float(getattr(top, "score", 0.0) or 0.0) >= 0.35:
+                issue = mapped
+    except Exception:
+        pass
 
     # If the user explicitly asked to create a ticket/request, draft it (don’t short-circuit via quick answers).
     if wants_ticket(message):
+        seed = extract_ticket_seed(message=message, context=context) or effective_message
+        issue = classify_issue(seed)
         draft = {
             "issue": issue,
             "status": "New",
-            "title": make_title(effective_message, issue) or "Support request",
-            "description": build_ticket_description_template(message=effective_message, issue=issue),
+            "title": make_title(seed, issue) or "Support request",
+            "description": build_ticket_description_template(message=strip_formatting(seed), issue=issue),
             "attachment_checklist": suggest_attachment_checklist(issue),
         }
+        _append_support_audit(
+            record={
+                "flow": "support_assist",
+                "mode": mode,
+                "user_id": user_id,
+                "issue": issue,
+                "intent_kind": intent_kind,
+                "message": message,
+                "had_attachment": bool(attachment_name),
+                "outcome": "draft_ticket_command",
+                "top_matches": [
+                    {"ticket_id": s.ticket_id, "score": s.score, "type_code": s.type_code}
+                    for s in (similar or [])[:5]
+                ],
+            }
+        )
         return {
             "intent": "draft_ticket",
             "issue": issue,
@@ -513,25 +658,28 @@ def support_assist(payload: SupportAssistRequest):
             "note": "Review and edit the draft before submitting.",
         }
 
-    qa = quick_answer(effective_message)
-    if qa:
-        return {
-            "intent": "answer",
-            "issue": issue,
-            "answer": qa,
-            "similar_tickets": [],
-        }
-
     # If a screenshot was attached but we couldn't extract meaningful notes and we have no matching solution,
     # propose a ticket draft so the admin can submit quickly.
-    if attachment_name and not img_notes and not answer:
+    if mode != "answer" and attachment_name and not img_notes and not answer:
         draft = {
             "issue": issue,
             "status": "New",
             "title": make_title(effective_message, issue) or "Support help needed (screenshot attached)",
-            "description": build_ticket_description_template(message=effective_message, issue=issue),
+            "description": build_ticket_description_template(message=strip_formatting(effective_message), issue=issue),
             "attachment_checklist": suggest_attachment_checklist(issue),
         }
+        _append_support_audit(
+            record={
+                "flow": "support_assist",
+                "mode": mode,
+                "user_id": user_id,
+                "issue": issue,
+                "intent_kind": intent_kind,
+                "message": message,
+                "had_attachment": True,
+                "outcome": "draft_ticket_unreadable_screenshot",
+            }
+        )
         return {
             "intent": "draft_ticket",
             "issue": issue,
@@ -554,25 +702,43 @@ def support_assist(payload: SupportAssistRequest):
         )
     )
     if wants_answer:
-        # Always respond in a human, support-agent style for questions.
+        # Strict, CSV-grounded answer format (no guessing).
         q = message if not context else f"{context}\n{message}"
         if attachment_name:
             q = (
                 f"{q}\n\nAttached file: {attachment_original_name or attachment_name}\n"
                 + (f"Screenshot notes:\n{img_notes}" if img_notes else "")
             ).strip()
-        formatted = format_support_answer(
-            user_name=name,
+
+        card = build_support_card(
             issue=issue,
-            question=q,
+            intent_kind=intent_kind,
+            user_message=message,
             solution_text=answer,
-            screenshot_notes=img_notes if attachment_name else "",
-            similar=similar,
+        )
+        # Keep a plain-text fallback for older UI versions
+        formatted = _support_card_to_text(card)
+        _append_support_audit(
+            record={
+                "flow": "support_assist",
+                "mode": mode,
+                "user_id": user_id,
+                "issue": issue,
+                "intent_kind": intent_kind,
+                "message": message,
+                "had_attachment": bool(attachment_name),
+                "top_matches": [
+                    {"ticket_id": s.ticket_id, "score": s.score, "type_code": s.type_code}
+                    for s in (similar or [])[:5]
+                ],
+                "answered": bool(answer),
+            }
         )
         return {
             "intent": "answer",
             "issue": issue,
             "answer": formatted,
+            "card": card,
             "similar_tickets": [s.__dict__ for s in similar],
         }
 
@@ -594,9 +760,25 @@ def support_assist(payload: SupportAssistRequest):
         "issue": issue,
         "status": "New",
         "title": make_title(effective_message, issue),
-        "description": build_ticket_description_template(message=effective_message, issue=issue),
+        "description": build_ticket_description_template(message=strip_formatting(effective_message), issue=issue),
         "attachment_checklist": suggest_attachment_checklist(issue),
     }
+    _append_support_audit(
+        record={
+            "flow": "support_assist",
+            "mode": mode,
+            "user_id": user_id,
+            "issue": issue,
+            "intent_kind": intent_kind,
+            "message": message,
+            "had_attachment": bool(attachment_name),
+            "outcome": "draft_ticket",
+            "top_matches": [
+                {"ticket_id": s.ticket_id, "score": s.score, "type_code": s.type_code}
+                for s in (similar or [])[:5]
+            ],
+        }
+    )
     return {
         "intent": "draft_ticket",
         "issue": issue,
@@ -646,37 +828,56 @@ def support_create(payload: SupportCreateRequest):
         raise HTTPException(status_code=500, detail=f"Support request create failed: {e}")
 
 
-@app.post("/api/support/attachments")
-async def upload_support_attachment(file: UploadFile = File(...)):
-    """
-    Upload a screenshot/file for a support request.
-    Stores it under bot/backend/data/support_attachments and returns the stored filename.
-    """
-    if not file or not file.filename:
-        raise HTTPException(status_code=400, detail="File is required.")
+try:
+    import multipart  # type: ignore  # python-multipart
 
-    os.makedirs(SUPPORT_ATTACHMENTS_DIR, exist_ok=True)
+    _MULTIPART_AVAILABLE = True
+except Exception:
+    _MULTIPART_AVAILABLE = False
 
-    original_name = os.path.basename(file.filename)
-    _, ext = os.path.splitext(original_name)
-    ext = ext[:16]  # prevent weird long extensions
-    stored_name = f"{uuid.uuid4().hex}{ext}"
-    out_path = os.path.join(SUPPORT_ATTACHMENTS_DIR, stored_name)
 
-    try:
-        content = await file.read()
-        # demo-safe limit: 10MB
-        if content and len(content) > 10 * 1024 * 1024:
-            raise HTTPException(status_code=413, detail="File too large (max 10MB).")
-        with open(out_path, "wb") as f:
-            f.write(content or b"")
-    except HTTPException:
-        raise
-    except Exception as e:
-        traceback.print_exc()
-        raise HTTPException(status_code=500, detail=str(e))
+if _MULTIPART_AVAILABLE:
 
-    return {"ok": True, "stored_name": stored_name, "original_name": original_name}
+    @app.post("/api/support/attachments")
+    async def upload_support_attachment(file: UploadFile = File(...)):
+        """
+        Upload a screenshot/file for a support request.
+        Stores it under bot/backend/data/support_attachments and returns the stored filename.
+        """
+        if not file or not file.filename:
+            raise HTTPException(status_code=400, detail="File is required.")
+
+        os.makedirs(SUPPORT_ATTACHMENTS_DIR, exist_ok=True)
+
+        original_name = os.path.basename(file.filename)
+        _, ext = os.path.splitext(original_name)
+        ext = ext[:16]  # prevent weird long extensions
+        stored_name = f"{uuid.uuid4().hex}{ext}"
+        out_path = os.path.join(SUPPORT_ATTACHMENTS_DIR, stored_name)
+
+        try:
+            content = await file.read()
+            # demo-safe limit: 10MB
+            if content and len(content) > 10 * 1024 * 1024:
+                raise HTTPException(status_code=413, detail="File too large (max 10MB).")
+            with open(out_path, "wb") as f:
+                f.write(content or b"")
+        except HTTPException:
+            raise
+        except Exception as e:
+            traceback.print_exc()
+            raise HTTPException(status_code=500, detail=str(e))
+
+        return {"ok": True, "stored_name": stored_name, "original_name": original_name}
+
+else:
+
+    @app.post("/api/support/attachments")
+    async def upload_support_attachment_unavailable(request: Request):
+        raise HTTPException(
+            status_code=501,
+            detail="File upload is not available because python-multipart is not installed. Install it with: pip install python-multipart",
+        )
 
 @app.post("/api/user-id")
 def user_id_flow(payload: UserIdRequest, storage: Storage = Depends(storage_dep)):

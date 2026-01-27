@@ -1,0 +1,13 @@
+{
+  "title": "Cutoff times — quick help",
+  "checks": [
+    { "text": "Open the cutoff-times guide:", "linkLabel": "Cutoff Time Manual", "linkUrl": "help/cutoff-time-manual.html" },
+    { "text": "Update ordering cutoffs for the required dates/meal types and save" }
+  ],
+  "questions": [
+    { "q": "Which screen are you changing it from? (Menus / Settings / Other)", "chips": ["Menus", "Settings", "Other"] },
+    { "q": "What happens when you save? (Blank / Error / Loading)", "chips": ["Blank", "Error", "Loading"] }
+  ],
+  "choiceChips": ["Blank", "Error", "Loading"],
+  "nextStep": "If it still doesn’t work, switch to Create Ticket and I’ll prefill the request based on your answers."
+}
